@@ -8,7 +8,8 @@ dels GTFS del NAP. S'ha d'executar després de actualitza_dades.py:
 
 No necessita cap llibreria externa. Tot el que aplica és a scripts/fonts/:
 
-  estatals.geojson                 Línies estatals d'autobús (mapa concessional del MITMS, en projecte),
+  estatals.geojson                 Línies estatals d'autobús (corredors del nou mapa concessional del MITMS i
+                                   concessions VAC en servici, amb «tipus_text» propi),
                                    retallades al límit de la Comunitat i amb el recorregut sencer.
   atmv.geojson                     Concessions de l'ATMV (Met Go).
   tram_castello.geojson            TRAM de Castelló (línia actual i parades).
@@ -20,6 +21,8 @@ No necessita cap llibreria externa. Tot el que aplica és a scripts/fonts/:
   avant.geojson                    Servicis AVANT de Renfe per la LAV (Múrcia – Alacant i València – Requena-Utiel), amb les parades.
   ferrocarril_fora_cv.json         Parades i traçat de fora de la Comunitat de les línies de ferrocarril que en
                                    ixen (C1 fins a Múrcia, Vinaròs–Tortosa, Albacete, Terol–Saragossa).
+  correccions_bus.json             Correccions de concessions de la Generalitat que venen del GTFS (observacions i
+                                   trams de traçat, com el desviament per Cullera de la CV-403).
   bus_projectes.geojson            Concessions interurbanes en projecte (CV-207, CV-210, CV-213, CV-303),
                                    modelades a partir dels annexos de parades dels projectes de servici.
 
@@ -351,6 +354,40 @@ def fora_cv(dades):
     desa(dades / 'estacions.geojson', est)
 
 
+def correccions_bus(dades):
+    """Observacions i trams de traçat corregits de concessions de la Generalitat (idempotent)."""
+    cfg = FONTS / 'correccions_bus.json'
+    if not cfg.exists():
+        return
+    corr = llig(cfg)['concessions']
+    gj = llig(dades / 'bus_interurba.geojson')
+
+    def d2(p, q):
+        return (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2
+
+    for f in gj['features']:
+        c = corr.get(f['properties']['id'])
+        if not c:
+            continue
+        if c.get('observacio'):
+            f['properties']['observacio'] = c['observacio']
+        st = c.get('substitueix_tram')
+        g = f.get('geometry') or {}
+        if st and g.get('type') == 'MultiLineString':
+            noves = []
+            for l in g['coordinates']:
+                i = min(range(len(l)), key=lambda k: d2(l[k], st['de']))
+                j = min(range(len(l)), key=lambda k: d2(l[k], st['a']))
+                # Només si els dos extrems són a menys d'uns 150 m del traçat
+                if max(d2(l[i], st['de']), d2(l[j], st['a'])) < 0.0015 ** 2 and i != j:
+                    per = st['per'] if i < j else st['per'][::-1]
+                    a, b = min(i, j), max(i, j)
+                    l = l[:a] + [list(p) for p in per] + l[b + 1:]
+                noves.append(l)
+            g['coordinates'] = noves
+    desa(dades / 'bus_interurba.geojson', gj)
+
+
 def projectes(dades):
     """Afig a bus_interurba.geojson les concessions en projecte (substituint les que ja hi haguera)."""
     cfg = FONTS / 'bus_projectes.geojson'
@@ -381,6 +418,7 @@ def main():
     fora_cv(dades)
     avant(dades)
     codis(dades)
+    correccions_bus(dades)
     projectes(dades)
     for nom in ('estatals.geojson', 'atmv.geojson', 'tram_castello.geojson', 'emt_valencia.geojson', 'urba_alacant.geojson', 'urba_castello.geojson', 'brt_xirivella.geojson'):
         copia(dades, nom)

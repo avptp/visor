@@ -28,11 +28,12 @@
     estatsOcults: new Set(),
     vista: null,
   };
-  const INTERNES = new Set(['id', 'id_avptp', 'tipus', 'servei', 'serveis', 'nom', 'nom_ca', 'nom_es', 'codi', 'color',
+  const INTERNES = new Set(['observacio', 'operador', 'tipus_text', 'id', 'id_avptp', 'tipus', 'servei', 'serveis', 'nom', 'nom_ca', 'nom_es', 'codi', 'color',
     'parades', 'linies', 'sistema', 'sistema_es', 'subtipus', 'estacions', 'nodes', 'productes', 'concessions',
     'linies_bus', 'linies_bus_es', 'n_parades', 'web', 'estat', 'complet', 'ramals', 'corredor', 'fora_cv']);
   const ESTATS = ['servei', 'projecte'];
-  const estatDe = (o) => (o.f.properties.estat === 'projecte' ? 'projecte' : 'servei');
+  // «Licitat» (encara sense servici) es tracta com «en projecte» per a dibuixar i filtrar
+  const estatDe = (o) => (['projecte', 'licitat'].includes(o.f.properties.estat) ? 'projecte' : 'servei');
 
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
@@ -143,7 +144,8 @@
 
   function textTipus(o) {
     if (o.tipus === 'node') return t(o.f.properties.subtipus === 'bus' ? 'tipus_node_bus' : 'tipus_node_ferrocarril');
-    const propi = tx(E.cfg.serveis[o.servei]?.textTipus);
+    // Un element pot dur el seu propi text de tipus (p. ex. una concessió VAC dins de «Línies estatals»)
+    const propi = tx(o.f.properties.tipus_text) || tx(E.cfg.serveis[o.servei]?.textTipus);
     return propi || t(`tipus_${o.tipus}`);
   }
 
@@ -819,7 +821,8 @@
   function etiquetaEstat(o) {
     if (o.tipus === 'node') return '';
     const e = estatDe(o);
-    return `<span class="estat estat-${e}">${esc(t(`estat_${e}`))}</span>`;
+    const text = o.f.properties.estat === 'licitat' ? t('estat_licitat') : t(`estat_${e}`);
+    return `<span class="estat estat-${e}">${esc(text)}</span>`;
   }
 
   function codiLlegenda(o) {
@@ -834,6 +837,55 @@
     if (!e) return;
     centra(e.latlng, 14);
     E.parades?.eachLayer((c) => { if (c.estacio === id) c.openTooltip(); });
+  }
+
+  /* ---------- Novetats ---------- */
+
+  // En obrir el visor es mostren les novetats que la persona encara no ha vist (una vegada per actualització)
+  const CLAU_NOVETATS = 'visor-novetats-vistes';
+  async function carregaNovetats() {
+    if (!E.cfg.novetats) return;
+    try {
+      const r = await fetch(E.cfg.novetats, { cache: 'no-cache' });
+      if (r.ok) E.novetats = ((await r.json()).novetats || []).filter((n) => n.id).sort((a, b) => (a.data < b.data ? 1 : -1));
+    } catch { /* sense novetats */ }
+  }
+
+  function novetatsInicials() {
+    const q = new URLSearchParams(location.search);
+    if (!E.novetats?.length || E.vista || location.hash || q.has('sense-titol') || q.has('sense-novetats')) return;
+    let vista = null;
+    try { vista = localStorage.getItem(CLAU_NOVETATS); } catch { /* sense emmagatzematge */ }
+    if (vista === E.novetats[0].id) return;
+    mostraNovetats();
+  }
+
+  function mostraNovetats() {
+    let dlg = $('#novetats');
+    if (!dlg) {
+      dlg = document.createElement('dialog');
+      dlg.id = 'novetats';
+      dlg.setAttribute('aria-labelledby', 'novetats-titol');
+      document.body.appendChild(dlg);
+      dlg.addEventListener('click', (e) => {
+        if (e.target === dlg || e.target.closest('[data-tanca-novetats]')) dlg.close();
+      });
+      dlg.addEventListener('close', () => { try { localStorage.setItem(CLAU_NOVETATS, E.novetats[0].id); } catch { /* res */ } });
+    }
+    // Només la darrera actualització: el que hi ha de nou i, a banda, els problemes que s'han solucionat
+    function omple() {
+      const n = E.novetats[0];
+      const llista = (v) => `<ul>${(tx(v) || []).map((c) => `<li>${esc(c)}</li>`).join('')}</ul>`;
+      dlg.innerHTML = `<div class="novetats-cos">
+        <h2 id="novetats-titol">${esc(t('novetats'))}</h2>
+        <p class="novetats-sub">${esc(t('novetats_sub'))}</p>
+        ${(tx(n.canvis) || []).length ? llista(n.canvis) : ''}
+        ${(tx(n.solucions) || []).length ? `<h3>${esc(t('novetats_solucions'))}</h3>${llista(n.solucions)}` : ''}
+      </div>
+      <div class="novetats-peu"><button type="button" class="boto-novetats" data-tanca-novetats autofocus>${esc(t('novetats_entesos'))}</button></div>`;
+    }
+    omple();
+    if (!dlg.open) dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', '');
   }
 
   /* ---------- Fitxa ---------- */
@@ -862,6 +914,7 @@
     if (o.tipus === 'linia') cos += seccioRecorregut(o);
     if (o.tipus === 'concessio') cos += seccioConcessio(o);
     if (o.tipus === 'node') cos += seccioNode(o);
+    cos += seccioObservacio(o);
     cos += seccioDocumentacio(o);
     if (!E.cfg.serveis[o.servei]?.senseDades) cos += seccioDades(o);
 
@@ -919,14 +972,21 @@
       const [codi, ...resta] = String(l).split(' ');
       return `<li><span class="bala" style="--c:${esc(c)};--ct:${colorText(c)}">${esc(codi)}</span><span>${esc(resta.join(' '))}</span></li>`;
     }).join('');
-    let html = linies ? `<section><h3>${esc(tx(E.cfg.serveis[o.servei]?.textLinies) || t('linies_concessio'))} <span class="n">${llista.length}</span></h3>
+    let html = linies ? `<section><h3>${esc((!p.tipus_text && tx(E.cfg.serveis[o.servei]?.textLinies)) || t('linies_concessio'))} <span class="n">${llista.length}</span></h3>
       <ul class="llista-simple llista-bus">${linies}</ul></section>` : '';
     const extra = [];
+    if (p.operador) extra.push(`<p>${esc(t('operador', { o: p.operador }))}</p>`);
     if (p.n_parades) extra.push(`<p class="buit">${esc(t('parades_n', { n: p.n_parades }))}</p>`);
     const web = urlSegura(p.web);
     if (web) extra.push(`<p><a class="enllac-extern" href="${esc(web)}" target="_blank" rel="noopener">${esc(t('web_operador'))}</a></p>`);
     if (extra.length) html += `<section>${extra.join('')}</section>`;
     return html;
+  }
+
+  // Observació sobre les dades (p. ex., un recorregut del GTFS que no es correspon amb el servici real)
+  function seccioObservacio(o) {
+    const text = tx(o.f.properties.observacio);
+    return text ? `<section class="observacio"><h3>${esc(t('observacio'))}</h3><p>${esc(text)}</p></section>` : '';
   }
 
   function liniesAgrupades(ids) {
@@ -1177,6 +1237,7 @@
 
     const fonts = (E.cfg.fonts || []).map((f) => (f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(tx(f.nom))}</a>` : esc(tx(f.nom)))).join(' · ');
     let credits = fonts ? `<p>${esc(t('fonts'))}: ${fonts}</p>` : '';
+    if (E.novetats?.length) credits += `<p><button type="button" class="boto-text enllac-novetats" data-novetats>${esc(t('novetats'))}</button></p>`;
     if (E.meta?.generat) {
       const [a, m, d] = E.meta.generat.slice(0, 10).split('-');
       credits = `<p>${esc(t('dades_actualitzades', { data: `${d}/${m}/${a}` }))}</p>` + credits;
@@ -1279,6 +1340,7 @@
       actualitzaChecks();
     });
     cos.addEventListener('click', (e) => {
+      if (e.target.closest('[data-novetats]')) { mostraNovetats(); return; }
       if (E.vista && E.vista.clic(e)) return;
       const inf = e.target.closest('[data-informe]');
       if (inf) { descarregaInforme(inf); return; }
@@ -1299,9 +1361,11 @@
     es: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
   };
   function dataLlarga(s) {
-    const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    const m = String(s || '').match(/^(\d{4})-(\d{2})(?:-(\d{2}))?/);
     if (!m) return '';
     const mes = MESOS[E.idioma][+m[2] - 1];
+    // Només el mes (AAAA-MM): «Novembre de 2026»
+    if (!m[3]) return `${mes[0].toUpperCase()}${mes.slice(1)} de ${m[1]}`;
     const de = E.idioma === 'ca' && /^[aeiou]/.test(mes) ? 'd’' : 'de ';
     return `${+m[3]} ${de}${mes} de ${m[1]}`;
   }
@@ -1528,6 +1592,7 @@
       Promise.allSettled((E.cfg.fitxers || []).map(carregaGeojson)),
       carregaDocs(E.cfg.documentacio),
       carregaLimit(),
+      carregaNovetats(),
       E.cfg.metadades ? fetch(E.cfg.metadades, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((m) => { E.meta = m; }).catch(() => {}) : null,
     ]);
     resultats.filter((r) => r.status === 'rejected').forEach((r) => avis(r.reason.message));
@@ -1545,6 +1610,7 @@
     $('#capes').open = !esMobil();
     $('#carregant').hidden = true;
     if (E.vista && !location.hash) E.vista.enfoca();
+    novetatsInicials();
 
     document.querySelectorAll('.idiomes button').forEach((b) => b.addEventListener('click', () => posaIdioma(b.dataset.idioma, true)));
     $('#fitxa').addEventListener('click', (e) => {

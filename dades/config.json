@@ -259,10 +259,6 @@
         "ca": "Línies estatals",
         "es": "Líneas estatales"
       },
-      "detall": {
-        "ca": "Nou mapa concessional",
-        "es": "Nuevo mapa concesional"
-      },
       "logo": "img/logos/estatals.webp",
       "origen": [
         {
@@ -279,11 +275,30 @@
           "servei": "estatals",
           "prefix": "estatals:smb",
           "color": "#A3195B"
+        },
+        {
+          "servei": "estatals",
+          "prefix": "estatals:mv",
+          "color": "#00897B"
+        },
+        {
+          "servei": "estatals",
+          "prefix": "estatals:szm",
+          "color": "#5E35B1"
+        },
+        {
+          "servei": "estatals",
+          "prefix": "estatals:vac150",
+          "color": "#1F5FA8"
+        },
+        {
+          "servei": "estatals",
+          "prefix": "estatals:vac255",
+          "color": "#B23A48"
         }
       ],
       "color": "#E8412C",
       "gruix": 3,
-      "recompte": "corredors_n",
       "textTipus": {
         "ca": "Corredor estatal",
         "es": "Corredor estatal"
@@ -434,6 +449,20 @@
       "dades": "dades/fabrica_propostes.json",
       "imatge": "img/vistes/fabrica-propostes.svg",
       "proves": true
+    },
+    "apc-taxi": {
+      "nom": {
+        "ca": "Àrees de prestació conjunta del taxi",
+        "es": "Áreas de prestación conjunta del taxi"
+      },
+      "detall": {
+        "ca": "Desplaçaments en taxi amb tarifa urbana entre municipis",
+        "es": "Desplazamientos en taxi con tarifa urbana entre municipios"
+      },
+      "script": "js/vistes/apc-taxi.js",
+      "dades": "dades/apc_taxi.json",
+      "imatge": "img/vistes/apc-taxi.svg"
     }
-  }
+  },
+  "novetats": "dades/novetats.json"
 }

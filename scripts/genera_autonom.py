@@ -49,7 +49,7 @@ def main():
     cfg = json.loads((VISOR / "dades" / "config.json").read_text(encoding="utf-8"))
     rutes = ["dades/config.json", *cfg.get("fitxers", []), cfg.get("metadades"),
              *[d for d in cfg.get("documentacio", []) if not re.match(r"https?://", d)],
-             (cfg.get("limit") or {}).get("fitxer"), cfg.get("resums"),
+             (cfg.get("limit") or {}).get("fitxer"), cfg.get("resums"), cfg.get("novetats"),
              *[v.get("dades") for v in (cfg.get("vistes") or {}).values()]]
     fitxers = {}
     for r in filter(None, rutes):

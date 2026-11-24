@@ -552,6 +552,25 @@ button.vc-conc:hover { background: var(--fons); }
 .vc-data { flex: none; padding-top: 1px; font-size: .76rem; color: var(--text-suau); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .vc-nom small { display: block; color: var(--text-suau); font-size: .76rem; }
 .vc-nota { margin: 14px 0 8px; font-size: .78rem; color: var(--text-suau); line-height: 1.35; }
+.vc-nota + .vc-nota { margin-top: 6px; }
+.vc-nota a { color: inherit; }
+
+/* Vista «Àrees de prestació conjunta del taxi» */
+/* Sense el requadre de focus que posen els navegadors en clicar un polígon del mapa */
+.leaflet-container path.leaflet-interactive:focus,
+.leaflet-container svg:focus { outline: none; }
+.apc-kpi { color: var(--turquesa-fosc) !important; }
+.apc-llista { display: grid; gap: 2px; }
+.apc-item { display: grid; grid-template-columns: 1fr auto; align-items: start; border-radius: 6px; }
+.apc-item.actiu { background: var(--fons); }
+.apc-mostra { flex: none; width: 18px; height: 18px; margin-top: 1px; border-radius: 4px; border: 2.5px solid var(--c); background: color-mix(in srgb, var(--c) 30%, transparent); }
+.apc-desplega {
+  display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 6px;
+  background: none; color: var(--text-suau); cursor: pointer;
+}
+.apc-desplega:hover { background: var(--fons); color: var(--text); }
+.apc-desplega[aria-expanded="true"] svg { transform: rotate(180deg); }
+.apc-munis { grid-column: 1 / -1; margin: 0 0 6px; padding: 0 8px 0 30px; font-size: .78rem; line-height: 1.45; color: var(--text-suau); }
 
 /* Vista «Fàbrica de propostes» */
 .fp { padding: 2px 0 12px; --fp: #d6336c; }
@@ -635,4 +654,30 @@ button.vc-conc:hover { background: var(--fons); }
 .fp-barra button.principal { background: #d6336c; border-color: #d6336c; color: #fff; font-weight: 600; }
 .dibuixant { cursor: crosshair !important; }
 .dibuixant .leaflet-interactive { cursor: crosshair !important; }
-.dibuixant .etiqueta-codi { pointer-events: none; }
+/* Mentre es dibuixa, les línies, estacions i etiquetes no han de capturar els clics:
+   així es pot posar una parada o un vèrtex just damunt d'un traçat existent */
+.dibuixant .leaflet-overlay-pane canvas,
+.dibuixant .leaflet-marker-pane .leaflet-marker-icon,
+.dibuixant .leaflet-interactive,
+.dibuixant .etiqueta-codi { pointer-events: none !important; }
+
+/* Observació sobre les dades d'un element */
+.observacio p { margin: 0; padding: 8px 10px; border-left: 3px solid #e6a100; border-radius: 0 6px 6px 0; background: #fff8e6; font-size: .86rem; line-height: 1.4; }
+
+/* Finestra de novetats */
+#novetats {
+  width: min(460px, calc(100vw - 32px)); max-height: min(78vh, 640px); padding: 0; border: 0; border-radius: 14px;
+  background: var(--superficie); color: var(--text); box-shadow: 0 18px 50px rgba(0, 0, 0, .3);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+#novetats:not([open]) { display: none; }
+#novetats::backdrop { background: rgba(26, 30, 44, .45); }
+.novetats-cos { padding: 20px 22px 8px; overflow-y: auto; }
+.novetats-cos h2 { margin: 0 0 4px; font-size: 1.2rem; }
+.novetats-sub { margin: 0 0 10px; color: var(--text-suau); font-size: .9rem; }
+.novetats-cos h3 { margin: 14px 0 6px; font-size: .8rem; font-weight: 700; color: var(--turquesa-fosc); letter-spacing: .02em; }
+.novetats-cos ul { margin: 0; padding-left: 1.1em; display: grid; gap: 5px; font-size: .9rem; line-height: 1.4; }
+.novetats-cos > .boto-text { margin: 12px 0 4px; color: var(--turquesa-fosc); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.novetats-peu { padding: 12px 22px 16px; border-top: 1px solid var(--vora); display: flex; justify-content: flex-end; }
+.boto-novetats { font: inherit; font-weight: 700; border: 0; border-radius: 99px; padding: 8px 20px; background: var(--turquesa-fosc); color: #fff; cursor: pointer; }
+.enllac-novetats { font-size: inherit; color: inherit; text-decoration: underline; }
