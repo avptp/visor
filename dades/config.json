@@ -423,6 +423,19 @@
   ],
   "zoomEtiquetes": 13,
   "vistes": {
+    "apc-taxi": {
+      "nom": {
+        "ca": "Àrees de prestació conjunta del taxi",
+        "es": "Áreas de prestación conjunta del taxi"
+      },
+      "detall": {
+        "ca": "Desplaçaments en taxi amb tarifa urbana entre municipis",
+        "es": "Desplazamientos en taxi con tarifa urbana entre municipios"
+      },
+      "script": "js/vistes/apc-taxi.js",
+      "dades": "dades/apc_taxi.json",
+      "imatge": "img/vistes/apc-taxi.svg"
+    },
     "mapa-concessional": {
       "nom": {
         "ca": "Nou mapa concessional GVA",
@@ -436,6 +449,19 @@
       "dades": "dades/mapa_concessional.json",
       "imatge": "img/vistes/mapa-concessional.svg"
     },
+    "integracio-tarifaria": {
+      "nom": {
+        "ca": "Integració tarifària",
+        "es": "Integración tarifaria"
+      },
+      "detall": {
+        "ca": "SUMA, TAM i abonament únic de l’Estat",
+        "es": "SUMA, TAM y abono único del Estado"
+      },
+      "script": "js/vistes/integracio-tarifaria.js",
+      "dades": "dades/integracio_tarifaria.json",
+      "imatge": "img/vistes/integracio-tarifaria.svg"
+    },
     "fabrica-propostes": {
       "nom": {
         "ca": "Fàbrica de propostes",
@@ -447,22 +473,10 @@
       },
       "script": "js/vistes/fabrica-propostes.js",
       "dades": "dades/fabrica_propostes.json",
-      "imatge": "img/vistes/fabrica-propostes.svg",
-      "proves": true
-    },
-    "apc-taxi": {
-      "nom": {
-        "ca": "Àrees de prestació conjunta del taxi",
-        "es": "Áreas de prestación conjunta del taxi"
-      },
-      "detall": {
-        "ca": "Desplaçaments en taxi amb tarifa urbana entre municipis",
-        "es": "Desplazamientos en taxi con tarifa urbana entre municipios"
-      },
-      "script": "js/vistes/apc-taxi.js",
-      "dades": "dades/apc_taxi.json",
-      "imatge": "img/vistes/apc-taxi.svg"
+      "imatge": "img/vistes/fabrica-propostes.svg"
     }
   },
-  "novetats": "dades/novetats.json"
+  "novetats": "dades/novetats.json",
+  "territori": "dades/territori.json",
+  "versio": "2026-11-30"
 }

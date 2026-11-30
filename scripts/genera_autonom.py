@@ -49,7 +49,7 @@ def main():
     cfg = json.loads((VISOR / "dades" / "config.json").read_text(encoding="utf-8"))
     rutes = ["dades/config.json", *cfg.get("fitxers", []), cfg.get("metadades"),
              *[d for d in cfg.get("documentacio", []) if not re.match(r"https?://", d)],
-             (cfg.get("limit") or {}).get("fitxer"), cfg.get("resums"), cfg.get("novetats"),
+             (cfg.get("limit") or {}).get("fitxer"), cfg.get("resums"), cfg.get("novetats"), cfg.get("territori"),
              *[v.get("dades") for v in (cfg.get("vistes") or {}).values()]]
     fitxers = {}
     for r in filter(None, rutes):
@@ -58,7 +58,9 @@ def main():
             print(f"avís: no es troba {r}")
             continue
         text = cami.read_text(encoding="utf-8")
-        fitxers[r] = imatges_a_data(text) if r == "dades/config.json" else text
+        # La configuració i les dades de les vistes poden apuntar a imatges (img/…)
+        vistes_dades = {v.get("dades") for v in (cfg.get("vistes") or {}).values()}
+        fitxers[r] = imatges_a_data(text) if r == "dades/config.json" or r in vistes_dades else text
 
     html = (VISOR / "index.html").read_text(encoding="utf-8")
     # Sense la correcció de <base> (només té sentit servit com a /visor)

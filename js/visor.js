@@ -28,7 +28,7 @@
     estatsOcults: new Set(),
     vista: null,
   };
-  const INTERNES = new Set(['observacio', 'operador', 'tipus_text', 'id', 'id_avptp', 'tipus', 'servei', 'serveis', 'nom', 'nom_ca', 'nom_es', 'codi', 'color',
+  const INTERNES = new Set(['observacio', 'operador', 'tipus_text', 'parades_punts', 'id', 'id_avptp', 'tipus', 'servei', 'serveis', 'nom', 'nom_ca', 'nom_es', 'codi', 'color',
     'parades', 'linies', 'sistema', 'sistema_es', 'subtipus', 'estacions', 'nodes', 'productes', 'concessions',
     'linies_bus', 'linies_bus_es', 'n_parades', 'web', 'estat', 'complet', 'ramals', 'corredor', 'fora_cv']);
   const ESTATS = ['servei', 'projecte'];
@@ -46,6 +46,7 @@
   const SVG_MINIMITZA = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const SVG_AILLAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3" fill="currentColor"/><path d="M3 7V4.5A1.5 1.5 0 0 1 4.5 3H7M13 3h2.5A1.5 1.5 0 0 1 17 4.5V7M17 13v2.5a1.5 1.5 0 0 1-1.5 1.5H13M7 17H4.5A1.5 1.5 0 0 1 3 15.5V13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
   const SVG_TORNA = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const SVG_LLOC = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s-5.5-5.2-5.5-9.3a5.5 5.5 0 0 1 11 0C15.5 12.8 10 18 10 18Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="10" cy="8.6" r="2" fill="currentColor"/></svg>';
   const SVG_FLETXA = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const SVG_BUS = '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5 2.5h10a2 2 0 0 1 2 2V14a1.5 1.5 0 0 1-1 1.4V17a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1.5H7V17a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1.6A1.5 1.5 0 0 1 3 14V4.5a2 2 0 0 1 2-2Zm0 3v4.5h10V5.5H5Zm1 6.6a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Zm8 0a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2Z"/></svg>';
   const SVG_PDF = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h6.5L16 7v9.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M11.5 2.5V7H16M10 9.5v5m0 0-2.2-2.2M10 14.5l2.2-2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -616,8 +617,11 @@
 
   // Una vista pot decidir què es veu (visible); si no ho fa, valen les capes normals
   const esVisibleCapes = (o) => (E.vista?.visible ? E.vista.visible(o) || o === E.sel : E.actius.has(o.servei) && !E.ocults.has(o.id) && (o.tipus === 'node' || !E.estatsOcults.has(estatDe(o))));
+  // Amb una zona triada a la cerca (municipi, comarca o província), només el que hi passa
+  const enZona = (o) => !E.zona || E.zona.ids.has(o.id);
+  const serveiZona = (s) => (E.perServei.get(s) || []).filter(enZona);
   // Amb un element aïllat, només es veu eixe element
-  const esVisible = (o) => (E.aillat ? o === E.aillat : esVisibleCapes(o));
+  const esVisible = (o) => (E.aillat ? o === E.aillat : esVisibleCapes(o) && (E.vista || enZona(o) || o === E.sel));
 
   function aplicaVisibilitat() {
     let afegit = false;
@@ -837,6 +841,96 @@
     if (!e) return;
     centra(e.latlng, 14);
     E.parades?.eachLayer((c) => { if (c.estacio === id) c.openTooltip(); });
+  }
+
+  /* ---------- Territori: municipis, comarques i províncies ---------- */
+
+  // Es carrega la primera vegada que cal (en escriure a la cerca o en una vista que el fa servir)
+  let promTerritori = null;
+  function carregaTerritori() {
+    if (!E.cfg.territori) return Promise.resolve(null);
+    if (!promTerritori) {
+      promTerritori = fetch(E.cfg.territori, { cache: 'no-cache' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((t) => { E.territori = t ? preparaTerritori(t) : null; return E.territori; })
+        .catch(() => null);
+    }
+    return promTerritori;
+  }
+
+  function preparaTerritori(t) {
+    const C = t.comarques, P = t.provincies, M = t.municipis;
+    const llocs = [];
+    M.forEach((m, i) => llocs.push({ tipus: 'municipi', id: m[0], nom: m[1], nom_es: m[2], i, comarca: C[m[3]][1], provincia: P[m[4]][1], anells: m[5] }));
+    C.forEach((c, i) => llocs.push({ tipus: 'comarca', id: c[0], nom: c[1], i, provincia: P[c[2]][1], anells: c[3] }));
+    P.forEach((p, i) => llocs.push({ tipus: 'provincia', id: p[0], nom: p[1], nom_es: p[2], i, anells: p[3] }));
+    for (const l of llocs) {
+      l.n = norm(l.nom);
+      l.ne = norm(l.nom_es || '');
+      // sense l'article, per a trobar «Horta Nord» o «Alcúdia»
+      l.sa = l.n.replace(/^(el|la|els|les|los|las|l')\s*/, '');
+    }
+    // Elements per municipi (per a filtrar ràpidament)
+    const perMunicipi = M.map(() => []);
+    for (const [id, ms] of Object.entries(t.elements || {})) for (const i of ms) perMunicipi[i]?.push(id);
+    return { ...t, llocs, perMunicipi };
+  }
+
+  function municipisDe(lloc) {
+    const M = E.territori.municipis;
+    if (lloc.tipus === 'municipi') return [lloc.i];
+    const k = lloc.tipus === 'comarca' ? 3 : 4;
+    return M.map((m, i) => (m[k] === lloc.i ? i : -1)).filter((i) => i >= 0);
+  }
+
+  function cercaLlocs(q) {
+    if (!E.territori) return [];
+    const nq = norm(q).trim();
+    if (nq.length < 2) return [];
+    const res = [];
+    for (const l of E.territori.llocs) {
+      let s = null;
+      if (l.n === nq || l.sa === nq || l.ne === nq) s = 0;
+      else if (l.n.startsWith(nq) || l.sa.startsWith(nq) || l.ne.startsWith(nq)) s = 1;
+      else if (l.n.includes(nq) || l.ne.includes(nq)) s = 3;
+      if (s === null) continue;
+      res.push([s + (l.tipus === 'provincia' ? -0.2 : l.tipus === 'comarca' ? -0.1 : 0), l]);
+    }
+    res.sort((a, b) => a[0] - b[0] || a[1].nom.localeCompare(b[1].nom, 'ca'));
+    return res.slice(0, 5).map((r) => r[1]);
+  }
+
+  function detallLloc(l) {
+    if (l.tipus === 'municipi') return t('lloc_municipi', { c: l.comarca });
+    if (l.tipus === 'comarca') return t('lloc_comarca', { p: l.provincia });
+    return t('lloc_provincia');
+  }
+
+  function nomLloc(l) { return E.idioma === 'es' && l.nom_es ? l.nom_es : l.nom; }
+
+  function posaZona(lloc) {
+    const ms = municipisDe(lloc);
+    const ids = new Set();
+    for (const i of ms) for (const id of E.territori.perMunicipi[i]) ids.add(id);
+    // Els nodes i les estacions també compten si són dins de la zona
+    E.zona = { lloc, ids };
+    if (E.capaZona) E.capaZona.remove();
+    E.capaZona = L.polygon(lloc.anells.map((r) => r.map((p) => [p[1], p[0]])), {
+      pane: 'mascara', interactive: false, color: '#1d1d1b', weight: 2, opacity: 0.75, dashArray: '6 5',
+      fillColor: '#1d1d1b', fillOpacity: 0.04,
+    }).addTo(E.mapa);
+    if (E.sel && !ids.has(E.sel.id)) tancaFitxa();
+    aplicaVisibilitat();
+    pintaCapes();
+    const m = marges();
+    E.mapa.fitBounds(E.capaZona.getBounds(), { paddingTopLeft: m.tl, paddingBottomRight: m.br, maxZoom: 13 });
+  }
+
+  function treuZona() {
+    E.zona = null;
+    if (E.capaZona) { E.capaZona.remove(); E.capaZona = null; }
+    aplicaVisibilitat();
+    pintaCapes();
   }
 
   /* ---------- Novetats ---------- */
@@ -1144,15 +1238,31 @@
         llista.children[i].scrollIntoView({ block: 'nearest' });
       }
     };
-    const tria = (o) => { tanca(); input.value = ''; input.blur(); selecciona(o.id, { enfoca: true, focus: true }); };
+    const tria = (o) => {
+      tanca(); input.value = ''; input.blur();
+      if (o.lloc) posaZona(o.lloc); else selecciona(o.id, { enfoca: true, focus: true });
+    };
+    // Municipis, comarques i províncies: es carreguen en començar a escriure
+    input.addEventListener('focus', () => {
+      if (!E.territori && !E.vista) carregaTerritori().then(() => { if (document.activeElement === input && input.value.trim()) input.dispatchEvent(new Event('input')); });
+    });
 
     input.addEventListener('input', () => {
       if (!input.value.trim()) { tanca(); return; }
-      actius = cerca(input.value);
+      const llocs = E.vista ? [] : cercaLlocs(input.value).map((l) => ({ lloc: l }));
+      const elems = cerca(input.value);
+      // Un lloc que coincideix exactament va primer; la resta, després dels elements que comencen igual
+      const exactes = llocs.filter((x) => [x.lloc.n, x.lloc.sa, x.lloc.ne].includes(norm(input.value).trim()));
+      const altres = llocs.filter((x) => !exactes.includes(x));
+      actius = [...exactes, ...elems.slice(0, 6), ...altres, ...elems.slice(6)].slice(0, 14);
       llista.innerHTML = actius.length
-        ? actius.map((o, i) => `<li id="res-${i}" role="option" aria-selected="false" data-i="${i}">
+        ? actius.map((o, i) => (o.lloc
+          ? `<li id="res-${i}" role="option" aria-selected="false" data-i="${i}" class="res-lloc">
+            <span class="distintiu">${SVG_LLOC}</span><span class="res-text"><span class="res-nom">${esc(nomLloc(o.lloc))}</span>
+            <span class="res-detall">${esc(detallLloc(o.lloc))}</span></span></li>`
+          : `<li id="res-${i}" role="option" aria-selected="false" data-i="${i}">
             <span class="distintiu">${distintiu(o)}</span><span class="res-text"><span class="res-nom">${esc(nomDe(o.f.properties))}</span>
-            <span class="res-detall">${esc(detallCerca(o))}</span></span></li>`).join('')
+            <span class="res-detall">${esc(detallCerca(o))}</span></span></li>`)).join('')
         : `<li class="res-buit" role="option" aria-disabled="true">${esc(t('cap_resultat'))}</li>`;
       llista.hidden = false;
       input.setAttribute('aria-expanded', 'true');
@@ -1182,11 +1292,11 @@
   }
 
   function recompte(s) {
-    const n = (E.perServei.get(s) || []).length;
+    const n = serveiZona(s).length;
     if (!n) return t('pendent');
     if (s.startsWith('nodes_')) return t('nodes_n', { n });
     if (E.cfg.serveis[s]?.recompte) return t(E.cfg.serveis[s].recompte, { n });
-    if ((E.perServei.get(s) || [])[0]?.tipus === 'concessio') return t('concessions_n', { n });
+    if (serveiZona(s)[0]?.tipus === 'concessio') return t('concessions_n', { n });
     return t('linies_n', { n });
   }
 
@@ -1205,7 +1315,7 @@
   }
 
   function llistaLinies(s) {
-    const ls = E.perServei.get(s) || [];
+    const ls = serveiZona(s);
     const origens = [].concat(E.cfg.serveis[s]?.origen || []).filter((r) => r.etiqueta);
     if (origens.length < 2) return `<ul>${ls.map(itemLinia).join('')}</ul>`;
     // Servei que n'agrupa diversos (Renfe): un subapartat per a cadascun
@@ -1216,8 +1326,10 @@
   }
 
   function pintaCapes() {
-    const grups = E.cfg.grups.map((g, gi) => `<section class="grup"><h3><label class="casella-grup"><input type="checkbox" data-grup="${gi}"
+    // Amb una zona triada, només els grups i els servicis que hi passen
+    const grups = E.cfg.grups.map((g, gi) => (E.zona && !g.serveis.some((s) => serveiZona(s).length) ? '' : `<section class="grup"><h3><label class="casella-grup"><input type="checkbox" data-grup="${gi}"
       aria-label="${esc(t('mostra_grup', { g: tx(g.nom) }))}">${esc(tx(g.nom))}</label></h3><ul class="serveis">${g.serveis.map((s) => {
+      if (E.zona && !serveiZona(s).length) return '';
       const te = (E.perServei.get(s) || []).length > 0;
       const detall = tx(E.cfg.serveis[s]?.detall);
       const obert = E.desplegats.has(s);
@@ -1231,7 +1343,9 @@
         </div>
         ${te ? `<div class="linies-servei" id="linies-${esc(s)}" ${obert ? '' : 'hidden'}>${llistaLinies(s)}</div>` : ''}
       </li>`;
-    }).join('')}</ul></section>`).join('');
+    }).join('')}</ul></section>`)).join('');
+    const filtreZona = E.zona ? `<div class="filtre-zona" role="status">${SVG_LLOC}<span>${t('zona_filtre', { z: `<strong>${esc(nomLloc(E.zona.lloc))}</strong>` })}
+      <small>${esc(detallLloc(E.zona.lloc))}</small></span><button type="button" class="boto-text" data-treu-zona>${esc(t('treu_filtre'))}</button></div>` : '';
 
     const mapes = E.cfg.mapesBase.map((m) => `<label><input type="radio" name="mapa-base" value="${esc(m.id)}" ${m.id === E.idBase ? 'checked' : ''}>${esc(tx(m.nom))}</label>`).join('');
 
@@ -1261,7 +1375,7 @@
       ${v.proves ? `<span class="en-proves">${esc(t('vista_proves'))}</span>` : ''}</span>
       <span class="tv-fletxa" aria-hidden="true">${SVG_FLETXA}</span></a></li>`).join('');
 
-    $('#capes-cos').innerHTML = `${grups}
+    $('#capes-cos').innerHTML = `${filtreZona}${grups || `<p class="buit">${esc(t('zona_buida'))}</p>`}
       <div class="bloc"><h3>${esc(t('estat'))}</h3><div class="estats">${estats}</div></div>
       <div class="bloc"><h3>${esc(t('mapa_fons'))}</h3><div class="mapes-base" role="radiogroup" aria-label="${esc(t('mapa_fons'))}">${mapes}</div></div>
       ${window.VisorInforme ? `<div class="bloc informe"><h3>${esc(t('inf_bloc'))}</h3>
@@ -1341,6 +1455,7 @@
     });
     cos.addEventListener('click', (e) => {
       if (e.target.closest('[data-novetats]')) { mostraNovetats(); return; }
+      if (e.target.closest('[data-treu-zona]')) { treuZona(); return; }
       if (E.vista && E.vista.clic(e)) return;
       const inf = e.target.closest('[data-informe]');
       if (inf) { descarregaInforme(inf); return; }
@@ -1519,7 +1634,8 @@
     const cfg = E.cfg.vistes?.[id];
     if (!cfg) { avis(t('err_vista')); return; }
     try {
-      if (!window.VISOR_VISTES?.[id]) await carregaScript(cfg.script);
+      // La versió a l'adreça evita que el navegador faça servir un mòdul vell de la memòria cau
+      if (!window.VISOR_VISTES?.[id]) await carregaScript(cfg.script + (E.cfg.versio ? `?v=${encodeURIComponent(E.cfg.versio)}` : ''));
       let dades = {};
       if (cfg.dades) {
         const r = await fetch(cfg.dades, { cache: 'no-cache' });
@@ -1535,7 +1651,11 @@
           const m = marges();
           E.mapa.fitBounds(L.featureGroup(capes).getBounds(), { paddingTopLeft: m.tl, paddingBottomRight: m.br });
         },
-        actualitza: () => { aplicaVisibilitat(); programaEtiquetes(); },
+        actualitza: (colors = false) => {
+          // Amb colors=true es tornen a pintar les línies (quan la vista canvia el color que els dona)
+          if (colors) for (const o of E.objectes.values()) if ((o.tipus === 'linia' || o.tipus === 'concessio') && o.capa?.setStyle && o !== E.sel) o.capa.setStyle(estilLinia(o));
+          aplicaVisibilitat(); programaEtiquetes();
+        },
         urlGeneral: () => urlVista(null),
         // Per a vistes que dibuixen o envien coses
         mapa: E.mapa,
@@ -1558,10 +1678,16 @@
           mapaGris: E.cfg.mapesBase.find((m) => m.id === 'gris') || E.cfg.mapesBase.find((m) => m.tipus === 'vectorial'),
         }, fx),
         url: () => location.href,
+        // Municipis, comarques i províncies, i per quins municipis passa cada element
+        territori: () => carregaTerritori(),
+        objectes: () => [...E.objectes.values()],
+        nomServei: (o) => nomServei(o.servei),
+        ordreServeis: () => E.cfg.grups.flatMap((g) => g.serveis),
       };
       E.vista = window.VISOR_VISTES[id].crea(api, dades);
       document.documentElement.classList.add('amb-vista');
     } catch (err) {
+      console.error('Vista', id, err);
       E.vista = null;
       avis(t('err_vista'));
     }

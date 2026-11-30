@@ -23,6 +23,8 @@ No necessita cap llibreria externa. Tot el que aplica és a scripts/fonts/:
                                    ixen (C1 fins a Múrcia, Vinaròs–Tortosa, Albacete, Terol–Saragossa).
   correccions_bus.json             Correccions de concessions de la Generalitat que venen del GTFS (observacions i
                                    trams de traçat, com el desviament per Cullera de la CV-403).
+  municipis.geojson                Límits municipals amb la comarca i la província (cerca per territori).
+  comarques.geojson                Comarques i províncies dissoltes a partir dels municipis.
   bus_projectes.geojson            Concessions interurbanes en projecte (CV-207, CV-210, CV-213, CV-303),
                                    modelades a partir dels annexos de parades dels projectes de servici.
 
@@ -425,6 +427,11 @@ def main():
     copia_limit = AQUI / 'limit_cv.geojson'
     if copia_limit.exists():
         (dades / 'limit_cv.geojson').write_text(copia_limit.read_text(encoding='utf-8'), encoding='utf-8')
+    # Municipis, comarques i províncies, i per quins municipis passa cada element (cerca i integració tarifària)
+    import territori
+    cfg = llig(dades / 'config.json')
+    t = territori.genera(dades, [Path(f).name for f in cfg['fitxers']])
+    print(f"  territori.json: {len(t['municipis'])} municipis, {len(t['elements'])} elements")
     print('Fet.')
 
 

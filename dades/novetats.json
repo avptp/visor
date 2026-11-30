@@ -2,25 +2,17 @@
   "_comentari": "Novetats que es mostren en obrir el visor, una sola vegada per persona. Quan es pugen canvis nous, cal canviar l'«id» i substituir les llistes pels canvis nous. «solucions» s'agrupa davall de «Solució de problemes de funcionament».",
   "novetats": [
     {
-      "id": "2026-11-24",
-      "data": "2026-11-24",
+      "id": "2026-11-27",
+      "data": "2026-11-27",
       "canvis": {
         "ca": [
-          "Corredor estatal Madrid – València (licitat, encara sense servici) i corredor Santander – Saragossa – Múrcia (en projecte), del nou mapa concessional del Ministeri.",
-          "Concessions estatals que ja estan en servici, dins de «Línies estatals»: VAC-150 (ALSA, Sevilla i Màlaga – Barcelona) i VAC-255 (Samar, Madrid – Terol – València).",
-          "Nova vista específica de les àrees de prestació conjunta del taxi, on els trajectes entre municipis es cobren amb tarifa urbana.",
-          "CV-403 Alacant – València: es corregeix el traçat, que entrava a Cullera."
+          "Nova vista específica d’integració tarifària: línies integrades (en verd) i sense integrar amb parada en municipis amb integració (en roig) de la targeta SUMA, el TAM i l’abonament únic de l’Estat, amb les zones tarifàries i el grau d’integració de cada sistema.",
+          "La cerca ara també troba municipis, comarques i províncies: en triar-ne un, el mapa i el panell de capes només mostren el que hi passa."
         ],
         "es": [
-          "Corredor estatal Madrid – Valencia (licitado, todavía sin servicio) y corredor Santander – Zaragoza – Murcia (en proyecto), del nuevo mapa concesional del Ministerio.",
-          "Concesiones estatales que ya están en servicio, dentro de «Líneas estatales»: VAC-150 (ALSA, Sevilla y Málaga – Barcelona) y VAC-255 (Samar, Madrid – Teruel – Valencia).",
-          "Nueva vista específica de las áreas de prestación conjunta del taxi, donde los trayectos entre municipios se cobran con tarifa urbana.",
-          "CV-403 Alicante – Valencia: se corrige el trazado, que entraba en Cullera."
+          "Nueva vista específica de integración tarifaria: líneas integradas (en verde) y sin integrar con parada en municipios con integración (en rojo) de la tarjeta SUMA, el TAM y el abono único del Estado, con las zonas tarifarias y el grado de integración de cada sistema.",
+          "La búsqueda ahora también encuentra municipios, comarcas y provincias: al elegir uno, el mapa y el panel de capas solo muestran lo que pasa por allí."
         ]
-      },
-      "solucions": {
-        "ca": ["Fàbrica de propostes: ja es poden posar parades i dibuixar línies o zones damunt del traçat d’una línia o d’una estació."],
-        "es": ["Fábrica de propuestas: ya se pueden poner paradas y dibujar líneas o zonas sobre el trazado de una línea o de una estación."]
       }
     }
   ]

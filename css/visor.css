@@ -681,3 +681,41 @@ button.vc-conc:hover { background: var(--fons); }
 .novetats-peu { padding: 12px 22px 16px; border-top: 1px solid var(--vora); display: flex; justify-content: flex-end; }
 .boto-novetats { font: inherit; font-weight: 700; border: 0; border-radius: 99px; padding: 8px 20px; background: var(--turquesa-fosc); color: #fff; cursor: pointer; }
 .enllac-novetats { font-size: inherit; color: inherit; text-decoration: underline; }
+
+/* Cerca per territori: municipis, comarques i províncies */
+.res-lloc .distintiu { display: grid; place-items: center; color: var(--turquesa-fosc); }
+.res-lloc .distintiu svg { width: 20px; height: 20px; }
+.filtre-zona {
+  display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; align-items: start; margin: 0 0 12px; padding: 10px 12px;
+  border-radius: 10px; background: #eef6f6; border: 1px solid #cfe5e5; font-size: .88rem; line-height: 1.35;
+}
+.filtre-zona > svg { width: 20px; height: 20px; color: var(--turquesa-fosc); margin-top: 1px; }
+.filtre-zona small { display: block; color: var(--text-suau); font-size: .78rem; }
+.filtre-zona .boto-text { grid-column: 2; justify-self: start; color: var(--turquesa-fosc); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Vista «Integració tarifària» */
+.it-sistemes { display: flex; gap: 4px; padding: 3px; margin: 0 0 12px; border-radius: 99px; background: var(--fons); }
+.it-sistemes button {
+  flex: 1; font: inherit; font-size: .86rem; font-weight: 600; padding: 7px 8px; border: 0; border-radius: 99px;
+  background: none; color: var(--text-suau); cursor: pointer; white-space: nowrap;
+}
+.it-sistemes button[aria-checked="true"] { background: var(--superficie); color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, .15); }
+.it-descripcio { margin: 0 0 12px; font-size: .84rem; line-height: 1.4; color: var(--text-suau); }
+.it-descripcio strong { color: var(--text); }
+.it-descripcio a { color: var(--turquesa-fosc); }
+.it-zones-boto {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px; width: 100%; font: inherit; font-size: .84rem; text-align: left;
+  padding: 6px 8px; border: 1px solid var(--vora); border-radius: 8px; background: none; color: var(--text); cursor: pointer;
+}
+.it-zones-boto > span:last-child { margin-left: auto; color: var(--text-suau); }
+.it-zones-boto[aria-pressed="false"] .it-zona { opacity: .35; }
+.it-zona {
+  display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 5px; border-radius: 6px; font-weight: 800; font-size: .8rem;
+  border: 2px solid var(--c); background: color-mix(in srgb, var(--c) 22%, white); color: color-mix(in srgb, var(--c) 70%, black);
+}
+.it h3 .n { color: var(--text-suau); font-weight: 600; }
+.it-zona-etiqueta span {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font: 800 15px/1 system-ui, sans-serif;
+  background: rgba(255, 255, 255, .9); border: 2.5px solid var(--c); color: color-mix(in srgb, var(--c) 70%, black);
+}
+.it-imatge { display: block; width: 100%; max-height: 150px; object-fit: contain; margin: 0 0 12px; border-radius: 10px; }
