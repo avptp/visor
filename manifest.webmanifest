@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Visor AVPTP",
+  "short_name": "Visor AVPTP",
+  "description": "Visor de la xarxa de transport públic de la Comunitat Valenciana de l'Associació Valenciana pel Transport Públic.",
+  "lang": "ca",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f6f6f6",
+  "theme_color": "#5fc1c8",
+  "categories": ["travel", "navigation", "maps"],
+  "icons": [
+    { "src": "img/icones/icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icones/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icones/icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "img/icones/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
