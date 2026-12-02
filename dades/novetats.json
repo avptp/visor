@@ -2,16 +2,18 @@
   "_comentari": "Novetats que es mostren en obrir el visor, una sola vegada per persona. Quan es pugen canvis nous, cal canviar l'«id» i substituir les llistes pels canvis nous. «solucions» s'agrupa davall de «Solució de problemes de funcionament».",
   "novetats": [
     {
-      "id": "2026-11-27",
-      "data": "2026-11-27",
+      "id": "2026-12-02",
+      "data": "2026-12-02",
       "canvis": {
         "ca": [
-          "Nova vista específica d’integració tarifària: línies integrades (en verd) i sense integrar amb parada en municipis amb integració (en roig) de la targeta SUMA, el TAM i l’abonament únic de l’Estat, amb les zones tarifàries i el grau d’integració de cada sistema.",
-          "La cerca ara també troba municipis, comarques i províncies: en triar-ne un, el mapa i el panell de capes només mostren el que hi passa."
+          "Noves xarxes d’autobús urbà a «Línies urbanes»: Alcoi, Alzira, Dénia, Elx, Massamagrell, Ontinyent, Sagunt, Sant Vicent del Raspeig, Torrevella, la Vall d’Uixó, Vila-real i Xàtiva.",
+          "Nou projecte de transport urbà d’Oriola (15 línies), dibuixat discontinu com la resta de projectes.",
+          "Els municipis, comarques i províncies de la cerca tenen en compte aquestes noves xarxes urbanes."
         ],
         "es": [
-          "Nueva vista específica de integración tarifaria: líneas integradas (en verde) y sin integrar con parada en municipios con integración (en rojo) de la tarjeta SUMA, el TAM y el abono único del Estado, con las zonas tarifarias y el grado de integración de cada sistema.",
-          "La búsqueda ahora también encuentra municipios, comarcas y provincias: al elegir uno, el mapa y el panel de capas solo muestran lo que pasa por allí."
+          "Nuevas redes de autobús urbano en «Líneas urbanas»: Alcoy, Alzira, Dénia, Elche, Massamagrell, Ontinyent, Sagunto, San Vicente del Raspeig, Torrevieja, la Vall d’Uixó, Vila-real y Xàtiva.",
+          "Nuevo proyecto de transporte urbano de Orihuela (15 líneas), dibujado discontinuo como el resto de proyectos.",
+          "Los municipios, comarcas y provincias de la búsqueda tienen en cuenta estas nuevas redes urbanas."
         ]
       }
     }

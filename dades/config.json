@@ -349,7 +349,20 @@
   "colorsLinies": {
     "emt_valencia": "#D7141A",
     "urba_alacant": "#1F6FB5",
-    "urba_castello": "#0E7C86"
+    "urba_castello": "#0E7C86",
+    "urba_alcoi": "#C0392B",
+    "urba_alzira": "#7B3FA0",
+    "urba_denia": "#0077B6",
+    "urba_elx": "#B5121B",
+    "urba_massamagrell": "#5D8C1E",
+    "urba_ontinyent": "#A0522D",
+    "urba_oriola": "#D35400",
+    "urba_sagunt": "#1B5E20",
+    "urba_sant_vicent": "#2C6FB0",
+    "urba_torrevieja": "#00838F",
+    "urba_vall_uixo": "#6A1B9A",
+    "urba_vila_real": "#C2185B",
+    "urba_xativa": "#283593"
   },
   "productesRenfe": {
     "REGIONAL": "Regional",
@@ -364,6 +377,7 @@
     "dades/emt_valencia.geojson",
     "dades/urba_alacant.geojson",
     "dades/urba_castello.geojson",
+    "dades/urbans_municipis.geojson",
     "dades/atmv.geojson",
     "dades/estatals.geojson",
     "dades/tram_castello.geojson",

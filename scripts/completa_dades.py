@@ -422,7 +422,7 @@ def main():
     codis(dades)
     correccions_bus(dades)
     projectes(dades)
-    for nom in ('estatals.geojson', 'atmv.geojson', 'tram_castello.geojson', 'emt_valencia.geojson', 'urba_alacant.geojson', 'urba_castello.geojson', 'brt_xirivella.geojson'):
+    for nom in ('estatals.geojson', 'atmv.geojson', 'tram_castello.geojson', 'emt_valencia.geojson', 'urba_alacant.geojson', 'urba_castello.geojson', 'urbans_municipis.geojson', 'brt_xirivella.geojson'):
         copia(dades, nom)
     copia_limit = AQUI / 'limit_cv.geojson'
     if copia_limit.exists():
