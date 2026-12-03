@@ -1,6 +1,6 @@
 {
  "_comentari": "Dades de la vista «Nou mapa concessional GVA» (en proves). Estat de cada concessió: «servei» (en servici), «adjudicada» (adjudicada, pendent d'iniciar el servici), «aprovada» (projecte aprovat definitivament, sense licitar), «projecte» (aprovat inicialment) o «pendent» (sense informació). Si no s'indica «estat», es pren de l'element del visor («element»): en servici o en projecte. «dates.inici» és l'entrada en servici i «dates.aprovacio», l'aprovació definitiva del projecte (AAAA-MM-DD, o AAAA-MM si només se'n sap el mes) i «font», on es pot comprovar.",
- "actualitzat": "2026-11",
+ "actualitzat": "2026-12",
  "arees": [
   {
    "prefix": "CV-0",
@@ -266,6 +266,13 @@
    "dates": {
     "aprovacio": "2024-09-12"
    }
+  },
+  {
+   "codi": "CV-206",
+   "nom": "La Marina Baixa",
+   "nom_es": "La Marina Baixa",
+   "element": "bus:projecte:CV-206",
+   "estat": "projecte"
   },
   {
    "codi": "CV-207",

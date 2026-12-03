@@ -362,7 +362,9 @@
     "urba_torrevieja": "#00838F",
     "urba_vall_uixo": "#6A1B9A",
     "urba_vila_real": "#C2185B",
-    "urba_xativa": "#283593"
+    "urba_xativa": "#283593",
+    "urba_benidorm": "#0057A8",
+    "urba_lliria": "#E8730C"
   },
   "productesRenfe": {
     "REGIONAL": "Regional",

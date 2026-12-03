@@ -2,18 +2,22 @@
   "_comentari": "Novetats que es mostren en obrir el visor, una sola vegada per persona. Quan es pugen canvis nous, cal canviar l'«id» i substituir les llistes pels canvis nous. «solucions» s'agrupa davall de «Solució de problemes de funcionament».",
   "novetats": [
     {
-      "id": "2026-12-02",
-      "data": "2026-12-02",
+      "id": "2026-12-03",
+      "data": "2026-12-03",
       "canvis": {
         "ca": [
-          "Noves xarxes d’autobús urbà a «Línies urbanes»: Alcoi, Alzira, Dénia, Elx, Massamagrell, Ontinyent, Sagunt, Sant Vicent del Raspeig, Torrevella, la Vall d’Uixó, Vila-real i Xàtiva.",
+          "Noves xarxes d’autobús urbà a «Línies urbanes»: Alcoi, Alzira, Benidorm, Dénia, Elx, Llíria, Massamagrell, Ontinyent, Sagunt, Sant Vicent del Raspeig, Torrevella, la Vall d’Uixó, Vila-real i Xàtiva.",
           "Nou projecte de transport urbà d’Oriola (15 línies), dibuixat discontinu com la resta de projectes.",
-          "Els municipis, comarques i províncies de la cerca tenen en compte aquestes noves xarxes urbanes."
+          "Nou contracte d’emergència CE-711 La Marina Baixa a «Línies interurbanes» (línies de Llorente Bus que no són urbanes de Benidorm).",
+          "Nou projecte de la concessió CV-206 La Marina Baixa (20 línies), també comptat a la vista del nou mapa concessional.",
+          "Els municipis, comarques i províncies de la cerca tenen en compte aquestes noves xarxes."
         ],
         "es": [
-          "Nuevas redes de autobús urbano en «Líneas urbanas»: Alcoy, Alzira, Dénia, Elche, Massamagrell, Ontinyent, Sagunto, San Vicente del Raspeig, Torrevieja, la Vall d’Uixó, Vila-real y Xàtiva.",
+          "Nuevas redes de autobús urbano en «Líneas urbanas»: Alcoy, Alzira, Benidorm, Dénia, Elche, Llíria, Massamagrell, Ontinyent, Sagunto, San Vicente del Raspeig, Torrevieja, la Vall d’Uixó, Vila-real y Xàtiva.",
           "Nuevo proyecto de transporte urbano de Orihuela (15 líneas), dibujado discontinuo como el resto de proyectos.",
-          "Los municipios, comarcas y provincias de la búsqueda tienen en cuenta estas nuevas redes urbanas."
+          "Nuevo contrato de emergencia CE-711 La Marina Baixa en «Líneas interurbanas» (líneas de Llorente Bus que no son urbanas de Benidorm).",
+          "Nuevo proyecto de la concesión CV-206 La Marina Baixa (20 líneas), también contado en la vista del nuevo mapa concesional.",
+          "Los municipios, comarcas y provincias de la búsqueda tienen en cuenta estas nuevas redes."
         ]
       }
     }
