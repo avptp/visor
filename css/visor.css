@@ -426,19 +426,23 @@ button.bala:hover { box-shadow: 0 0 0 2px var(--superficie), 0 0 0 4px var(--c);
 }
 
 
-/* ---------- Estat (en servici / en projecte) ---------- */
+/* ---------- Estat (en servici / en projecte / proposta AVPTP) ---------- */
 .estat {
   display: inline-block; padding: 1px 8px; border-radius: 999px;
   font-size: .74rem; font-weight: 700; line-height: 1.5; white-space: nowrap;
 }
 .estat-servei { background: #e3f4e8; color: #1d6b35; }
 .estat-projecte { background: #fff1d6; color: #8a4b00; box-shadow: inset 0 0 0 1px #e9b25c; }
+.estat-proposta { background: #f1e8fa; color: #5b2a86; box-shadow: inset 0 0 0 1px #b48ad6; }
 .fitxa-tipus .estat { box-shadow: 0 0 0 1.5px rgba(255,255,255,.7); }
 .estat.petit { padding: 0 6px; font-size: .68rem; vertical-align: 1px; }
 .estats { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .estats label { gap: 8px; font-size: .9rem; }
 .mostra-estat { flex: none; width: 24px; height: 0; border-top: 4px solid var(--mari); }
 .mostra-projecte { border-top-style: dashed; }
+/* Ratlla-punt, com les propostes al mapa */
+.mostra-proposta { height: 4px; border-top: 0;
+  background: repeating-linear-gradient(90deg, var(--mari) 0 8px, transparent 8px 11px, var(--mari) 11px 14px, transparent 14px 17px); }
 
 /* Logotip de marca dins de la fitxa (p. ex. bus.es a les línies estatals) */
 .marca-servei { display: flex; align-items: center; gap: 12px; }

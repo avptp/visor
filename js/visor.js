@@ -7,7 +7,9 @@
  *   concessio  concessió d'autobús interurbà (servei, linies_bus)
  *   node       estació principal d'autobusos o d'Adif (subtipus, estacions)
  * Camps opcionals de les línies i concessions:
- *   estat      «servei» (per defecte) o «projecte»: les línies en projecte es dibuixen discontínues
+ *   estat      «servei» (per defecte), «projecte» o «proposta» (proposta de l'AVPTP): les línies en
+ *              projecte es dibuixen amb guions i les propostes amb ratlla-punt; les propostes estan
+ *              amagades d'inici i només es veuen si s'activen al filtre d'estat
  *   complet    recorregut sencer (MultiLineString) quan la geometria està retallada al límit de la
  *              Comunitat: es mostra difuminat en seleccionar la línia
  *   ramals     [{nom, parades}] per a les línies amb ramals (es mostren davall del recorregut)
@@ -25,15 +27,28 @@
     perServei: new Map(), regles: [],
     actius: new Set(), ocults: new Set(), desplegats: new Set(),
     sel: null, halo: null, parades: null, complet: null, radi: 0,
-    estatsOcults: new Set(),
+    // Les propostes de l'AVPTP comencen amagades: només es veuen si l'usuari les activa
+    estatsOcults: new Set(['proposta']),
     vista: null,
   };
   const INTERNES = new Set(['observacio', 'operador', 'tipus_text', 'parades_punts', 'id', 'id_avptp', 'tipus', 'servei', 'serveis', 'nom', 'nom_ca', 'nom_es', 'codi', 'color',
     'parades', 'linies', 'sistema', 'sistema_es', 'subtipus', 'estacions', 'nodes', 'productes', 'concessions',
     'linies_bus', 'linies_bus_es', 'n_parades', 'web', 'estat', 'complet', 'ramals', 'corredor', 'fora_cv']);
-  const ESTATS = ['servei', 'projecte'];
+  const ESTATS = ['servei', 'projecte', 'proposta'];
   // «Licitat» (encara sense servici) es tracta com «en projecte» per a dibuixar i filtrar
-  const estatDe = (o) => (['projecte', 'licitat'].includes(o.f.properties.estat) ? 'projecte' : 'servei');
+  const estatDe = (o) => {
+    const e = o.f.properties.estat;
+    if (e === 'proposta') return 'proposta';
+    return ['projecte', 'licitat'].includes(e) ? 'projecte' : 'servei';
+  };
+  // Traç segons l'estat: continu (en servici), guions (en projecte) o ratlla-punt (proposta AVPTP).
+  // El punt és un guió de llargària quasi nul·la que el remat redó convertix en un cercle.
+  const tracEstat = (o, g) => {
+    const e = estatDe(o);
+    if (e === 'projecte') return { lineCap: 'butt', dashArray: `${g * 2.6} ${g * 1.6}` };
+    if (e === 'proposta') return { lineCap: 'round', dashArray: `${g * 3} ${g * 2.4} 0.1 ${g * 2.4}` };
+    return { lineCap: 'round', dashArray: null };
+  };
 
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
@@ -436,10 +451,9 @@
 
   function estilLinia(o, hover = false) {
     const g = Number(E.cfg.serveis[o.servei]?.gruix) || 3;
-    const projecte = estatDe(o) === 'projecte';
     return {
       color: colorObjecte(o), weight: hover ? g + 2.5 : g, opacity: o.tipus === 'concessio' ? 0.85 : 0.95,
-      lineCap: projecte ? 'butt' : 'round', lineJoin: 'round', dashArray: projecte ? `${g * 2.6} ${g * 1.6}` : null,
+      lineJoin: 'round', ...tracEstat(o, g),
     };
   }
 
@@ -678,7 +692,7 @@
     const gr = Number(E.cfg.serveis[o.servei]?.gruix) || 3;
     E.complet = L.polyline(L.GeoJSON.coordsToLatLngs(g.coordinates, g.type === 'LineString' ? 0 : 1), {
       renderer: E.renderer, interactive: false, color: colorObjecte(o), weight: gr, opacity: 0.35,
-      lineCap: 'butt', lineJoin: 'round', dashArray: estatDe(o) === 'projecte' ? `${gr * 2.6} ${gr * 1.6}` : null,
+      lineJoin: 'round', ...tracEstat(o, gr),
     }).addTo(E.mapa);
     E.complet.bringToBack();
   }
@@ -1555,16 +1569,16 @@
       } else {
         const o = fx.o, p = o.f.properties;
         const color = colorObjecte(o);
-        const projecte = estatDe(o) === 'projecte';
+        const est = estatDe(o);
         const linies = (E.idioma === 'es' && p.linies_bus_es) || p.linies_bus || [];
         const totes = [...(p.parades || []), ...(p.ramals || []).flatMap((r) => r.parades || [])];
         const capes = [];
         if (p.complet) capes.push({ linies: coords(p.complet), color, gruix: 2, alpha: 0.35, guions: [10, 8], fora: true });
-        capes.push({ linies: coords(o.f.geometry), color, gruix: 3, guions: projecte ? [14, 9] : null });
+        capes.push({ linies: coords(o.f.geometry), color, gruix: 3, guions: est === 'projecte' ? [14, 9] : est === 'proposta' ? [16, 12, 0.1, 12] : null });
         resultat.push({
           ...base, ferro: false, titol: nomDe(p), sub: tx(scfg.detall), color,
           codi: scfg.codiLlegenda === false ? '' : codiDe(o),
-          estat: p.estat ? t(`estat_${projecte ? 'projecte' : 'servei'}`) : '',
+          estat: p.estat ? t(`estat_${est}`) : '',
           linies: Array.isArray(linies) ? linies : [], nParades: p.n_parades || new Set(totes).size, longitud: p.longitud || '',
           parades: (p.parades || []).map(nomEst),
           ramals: (p.ramals || []).map((r) => ({ nom: r.nom, parades: (r.parades || []).filter((x) => !(p.parades || []).includes(x)).map(nomEst) })),
