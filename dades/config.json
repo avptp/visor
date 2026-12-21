@@ -151,7 +151,7 @@
         "ca": "Rodalies Alacant-Murcia",
         "es": "Cercanías Murcia/Alicante"
       },
-      "logo": "img/logos/rodalies_alacant.webp",
+      "logo": "img/logos/rodalies_valencia.webp",
       "origen": [
         {
           "servei": "rodalies",
@@ -285,6 +285,11 @@
           "servei": "estatals",
           "prefix": "estatals:szm",
           "color": "#5E35B1"
+        },
+        {
+          "servei": "estatals",
+          "prefix": "estatals:maa",
+          "color": "#6D4C41"
         },
         {
           "servei": "estatals",

@@ -220,9 +220,10 @@
    "nom": "La Safor Sud",
    "nom_es": "La Safor Sur",
    "element": "bus:projecte:CV-114",
-   "estat": "adjudicada",
+   "estat": "servei",
    "dates": {
-    "aprovacio": "2023-06-15"
+    "aprovacio": "2023-06-15",
+    "inici": "2027-01-07"
    }
   },
   {
