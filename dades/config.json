@@ -369,7 +369,24 @@
     "urba_vila_real": "#C2185B",
     "urba_xativa": "#283593",
     "urba_benidorm": "#0057A8",
-    "urba_lliria": "#E8730C"
+    "urba_lliria": "#E8730C",
+    "urba_campello": "#00799A",
+    "urba_mutxamel": "#8E3B8A",
+    "urba_paterna": "#4C7737",
+    "urba_riba_roja": "#9C6B1E",
+    "urba_sueca": "#D21F26",
+    "urba_torrent": "#1E8449",
+    "urba_villena": "#2A6FBB",
+    "urba_xixona": "#7A4B2A",
+    "urba_alboraia": "#B8860B",
+    "urba_catarroja": "#8A6A2F",
+    "urba_godella": "#4B6A9B",
+    "urba_manises": "#1F7A8C",
+    "urba_moncada": "#7D3C98",
+    "urba_pobla_farnals": "#0E8FA8",
+    "urba_pobla_vallbona": "#C0392B",
+    "urba_pucol": "#2E6FB7",
+    "urba_silla": "#A93226"
   },
   "productesRenfe": {
     "REGIONAL": "Regional",
@@ -456,6 +473,19 @@
       "script": "js/vistes/apc-taxi.js",
       "dades": "dades/apc_taxi.json",
       "imatge": "img/vistes/apc-taxi.svg"
+    },
+    "lloguer-bicicletes": {
+      "nom": {
+        "ca": "Sistemes de lloguer de bicicletes",
+        "es": "Sistemas de alquiler de bicicletas"
+      },
+      "detall": {
+        "ca": "Municipis, operadors i nombre d’estacions fixes",
+        "es": "Municipios, operadores y número de estaciones fijas"
+      },
+      "script": "js/vistes/lloguer-bicicletes.js",
+      "dades": "dades/lloguer_bicicletes.json",
+      "imatge": "img/vistes/lloguer-bicicletes.svg"
     },
     "mapa-concessional": {
       "nom": {

@@ -576,6 +576,28 @@ button.vc-conc:hover { background: var(--fons); }
 .apc-desplega[aria-expanded="true"] svg { transform: rotate(180deg); }
 .apc-munis { grid-column: 1 / -1; margin: 0 0 6px; padding: 0 8px 0 30px; font-size: .78rem; line-height: 1.45; color: var(--text-suau); }
 
+/* Vista «Sistemes de lloguer de bicicletes» */
+.bici-metrica { display: flex; margin-bottom: 8px; border: 1px solid var(--vora); border-radius: 8px; overflow: hidden; }
+.bici-metrica button { flex: 1; padding: 6px 4px; border: 0; background: var(--superficie); color: var(--text); font: inherit; font-size: .82rem; cursor: pointer; }
+.bici-metrica button + button { border-left: 1px solid var(--vora); }
+.bici-metrica button[aria-pressed="true"] { background: var(--turquesa-fosc); color: #fff; font-weight: 600; }
+.bici-llista { display: grid; gap: 8px; }
+.bici-op, .bici-sis { border-radius: 6px; }
+.bici-op.actiu, .bici-sis.actiu { background: var(--fons); }
+.bici-pct { flex: none; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bici-sistemes { padding-left: 26px; }
+.bici-sis { display: grid; grid-template-columns: 1fr auto; align-items: start; }
+.bici-web { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 6px; color: var(--text-suau); }
+.bici-web:hover { background: var(--fons); color: var(--text); }
+.bici-nota { margin: 2px 0 4px; padding: 0 8px 0 30px; font-size: .76rem; line-height: 1.4; color: var(--text-suau); }
+.bici-punt { display: grid; place-items: center; }
+.bici-punt span {
+  display: grid; place-items: center; width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%;
+  border: 2px solid #fff; background: var(--c); color: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .4);
+  font-size: 11px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums;
+}
+.bicis-lluny .bici-punt:not(.gran) span { transform: scale(.6); font-size: 0; }
+
 /* Vista «Fàbrica de propostes» */
 .fp { padding: 2px 0 12px; --fp: #d6336c; }
 .fp .vc-proves { margin: 0 0 6px; }
