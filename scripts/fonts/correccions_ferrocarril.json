@@ -26,6 +26,10 @@
    ]
   },
   "regionals:alacant-valencia": {
+   "afegeix_parades_inici": [
+    "adif:65000",
+    "adif:64100"
+   ],
    "substitueix_tram": [
     "xativa-encina",
     "encina-directe"
