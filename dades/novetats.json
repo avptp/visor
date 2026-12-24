@@ -2,20 +2,22 @@
   "_comentari": "Novetats que es mostren en obrir el visor, una sola vegada per persona. Quan es pugen canvis nous, cal canviar l'«id» i substituir les llistes pels canvis nous. «solucions» s'agrupa davall de «Solució de problemes de funcionament».",
   "novetats": [
     {
-      "id": "2026-12-23",
-      "data": "2026-12-23",
+      "id": "2026-12-25",
+      "data": "2026-12-25",
       "canvis": {
         "ca": [
+          "Cinc corredors estatals d’autobús, adaptats als projectes definitius del Ministeri: noves rutes Elx – Cartagena, València – Caudete – Múrcia, Úbeda – Alacant i València – Girona, i parades noves a Morella, l’aeroport de Castelló i Sagunt.",
           "Nova vista «Sistemes de lloguer de bicicletes»: municipis amb sistema públic, operadors i nombre d’estacions fixes.",
           "Dèsset xarxes més d’autobús urbà: Alboraia, el Campello, Catarroja, Godella, Manises, Moncada, Mutxamel, Paterna, la Pobla de Farnals, la Pobla de Vallbona, Puçol, Riba-roja de Túria, Silla, Sueca, Torrent, Villena i Xixona.",
-          "Nou corredor estatal Madrid – Albacete – Alacant (avantprojecte del Ministeri): 12 rutes que passen per la Comunitat Valenciana.",
+          "Nou corredor estatal Madrid – Albacete – Alacant (projecte del Ministeri): 12 rutes que passen per la Comunitat Valenciana.",
           "La concessió CV-114 La Safor Sud de la Generalitat passa a «En servici»: el nou servei comença el 7 de gener de 2027.",
           "Nou estat «Proposta AVPTP» al filtre d’estat, desactivat d’inici: les propostes de l’associació es dibuixaran amb ratlla-punt."
         ],
         "es": [
+          "Cinco corredores estatales de autobús, adaptados a los proyectos definitivos del Ministerio: nuevas rutas Elche – Cartagena, Valencia – Caudete – Murcia, Úbeda – Alicante y Valencia – Girona, y paradas nuevas en Morella, el aeropuerto de Castellón y Sagunto.",
           "Nueva vista «Sistemas de alquiler de bicicletas»: municipios con sistema público, operadores y número de estaciones fijas.",
           "Diecisiete redes más de autobús urbano: Alboraya, El Campello, Catarroja, Godella, Manises, Moncada, Mutxamel, Paterna, La Pobla de Farnals, La Pobla de Vallbona, Puçol, Riba-roja de Túria, Silla, Sueca, Torrent, Villena y Jijona.",
-          "Nuevo corredor estatal Madrid – Albacete – Alicante (anteproyecto del Ministerio): 12 rutas que pasan por la Comunitat Valenciana.",
+          "Nuevo corredor estatal Madrid – Albacete – Alicante (proyecto del Ministerio): 12 rutas que pasan por la Comunitat Valenciana.",
           "La concesión CV-114 La Safor Sur de la Generalitat pasa a «En servicio»: el nuevo servicio empieza el 7 de enero de 2027.",
           "Nuevo estado «Propuesta AVPTP» en el filtro de estado, desactivado de inicio: las propuestas de la asociación se dibujarán con raya-punto."
         ]
