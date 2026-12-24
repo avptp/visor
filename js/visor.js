@@ -922,12 +922,38 @@
 
   function nomLloc(l) { return E.idioma === 'es' && l.nom_es ? l.nom_es : l.nom; }
 
+  /* Enllaç directe a un lloc: ?zona=aspe, ?zona=la-marina-alta, ?zona=comarca-valencia, ?zona=provincia-alacant.
+   * El prefix del tipus només cal quan un municipi (o una comarca) té el mateix identificador;
+   * sense prefix, té preferència el municipi, després la comarca i després la província. */
+  function codiZona(lloc) {
+    const primer = E.territori.llocs.find((l) => l.id === lloc.id);
+    return primer === lloc ? lloc.id : `${lloc.tipus}-${lloc.id}`;
+  }
+
+  function llocDeCodi(codi) {
+    const guions = (x) => norm(x).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const c = guions(codi);
+    if (!c || !E.territori) return null;
+    const L1 = E.territori.llocs;
+    return L1.find((l) => l.id === c) || L1.find((l) => `${l.tipus}-${l.id}` === c)
+      // També s'accepta el nom en castellà o sense l'article (?zona=marina-alta)
+      || L1.find((l) => guions(l.nom) === c || guions(l.ne) === c || guions(l.sa) === c) || null;
+  }
+
+  // Posa a l'adreça la zona que es mostra (o la lleva), perquè es puga copiar i compartir
+  function adrecaZona(codi) {
+    const u = new URL(location.href);
+    if (codi) u.searchParams.set('zona', codi); else u.searchParams.delete('zona');
+    if (u.href !== location.href) history.replaceState(null, '', u);
+  }
+
   function posaZona(lloc) {
     const ms = municipisDe(lloc);
     const ids = new Set();
     for (const i of ms) for (const id of E.territori.perMunicipi[i]) ids.add(id);
     // Els nodes i les estacions també compten si són dins de la zona
     E.zona = { lloc, ids };
+    adrecaZona(codiZona(lloc));
     if (E.capaZona) E.capaZona.remove();
     E.capaZona = L.polygon(lloc.anells.map((r) => r.map((p) => [p[1], p[0]])), {
       pane: 'mascara', interactive: false, color: '#1d1d1b', weight: 2, opacity: 0.75, dashArray: '6 5',
@@ -942,6 +968,7 @@
 
   function treuZona() {
     E.zona = null;
+    adrecaZona(null);
     if (E.capaZona) { E.capaZona.remove(); E.capaZona = null; }
     aplicaVisibilitat();
     pintaCapes();
@@ -961,7 +988,7 @@
 
   function novetatsInicials() {
     const q = new URLSearchParams(location.search);
-    if (!E.novetats?.length || E.vista || location.hash || q.has('sense-titol') || q.has('sense-novetats')) return;
+    if (!E.novetats?.length || E.vista || location.hash || q.has('zona') || q.has('sense-titol') || q.has('sense-novetats')) return;
     let vista = null;
     try { vista = localStorage.getItem(CLAU_NOVETATS); } catch { /* sense emmagatzematge */ }
     if (vista === E.novetats[0].id) return;
@@ -1629,6 +1656,7 @@
   function urlVista(id) {
     const u = new URL(location.href);
     u.hash = '';
+    u.searchParams.delete('zona'); // les vistes no filtren per zona
     if (id) u.searchParams.set('vista', id); else u.searchParams.delete('vista');
     return u.pathname + u.search;
   }
@@ -1748,6 +1776,12 @@
     aplicaVisibilitat();
     reordena();
     $('#capes').open = !esMobil();
+    // Enllaç directe a un municipi, comarca o província (?zona=…)
+    if (q.get('zona') && !E.vista) {
+      await carregaTerritori();
+      const lloc = llocDeCodi(q.get('zona'));
+      if (lloc) posaZona(lloc); else { avis(t('err_zona', { z: q.get('zona') })); adrecaZona(null); }
+    }
     $('#carregant').hidden = true;
     if (E.vista && !location.hash) E.vista.enfoca();
     novetatsInicials();

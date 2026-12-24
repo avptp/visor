@@ -104,6 +104,7 @@ window.VISOR_TEXTOS = {
     err_config: 'No s’ha pogut llegir dades/config.json. Comprova que existeix i que és un JSON vàlid.',
     err_docs: 'No s’ha pogut carregar la documentació ({f}, error {e}).',
     err_enllac: 'L’enllaç apunta a un element que ja no existeix al mapa ({id}).',
+    err_zona: 'L’enllaç apunta a un municipi, comarca o província que no s’ha trobat ({z}). Es mostra el visor complet.',
     err_file: 'El visor no pot llegir les dades obert directament des del disc. Obri’l des d’un servidor web o, per a provar-lo, executa «python3 -m http.server» dins de la carpeta del visor i ves a http://localhost:8000.',
   },
   es: {
@@ -209,6 +210,7 @@ window.VISOR_TEXTOS = {
     err_config: 'No se ha podido leer dades/config.json. Comprueba que existe y que es un JSON válido.',
     err_docs: 'No se ha podido cargar la documentación ({f}, error {e}).',
     err_enllac: 'El enlace apunta a un elemento que ya no existe en el mapa ({id}).',
+    err_zona: 'El enlace apunta a un municipio, comarca o provincia que no se ha encontrado ({z}). Se muestra el visor completo.',
     err_file: 'El visor no puede leer los datos abierto directamente desde el disco. Ábrelo desde un servidor web o, para probarlo, ejecuta «python3 -m http.server» dentro de la carpeta del visor y ve a http://localhost:8000.',
   },
 };

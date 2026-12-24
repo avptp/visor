@@ -88,6 +88,7 @@ Per a incrustar-lo en una altra pàgina:
 - `?hl=ca` o `?hl=es` fixa l'idioma. Com que el visor està en un altre domini que la web, és la manera de mantindre'ls en el mateix idioma.
 - `?editor` mostra a cada fitxa l'identificador per a lligar-hi documentació (vegeu «Documentació i mitjans»). El públic no el veu.
 - `#identificador` obri directament la fitxa d'un element, per exemple `#rodalies:valencia:C1` o `#emt_valencia`. La barra d'adreces s'actualitza en seleccionar elements, així que es poden copiar i compartir enllaços.
+- `?zona=…` mostra només el que passa per un municipi, una comarca o una província, per exemple `?zona=aspe` o `?zona=la-marina-alta`. La barra d'adreces s'actualitza en triar un lloc a la cerca. Si el nom es repetix, sense prefix s'obri el municipi; per als altres cal `?zona=comarca-valencia` o `?zona=provincia-valencia`. No s'aplica a les vistes (`?vista=…`).
 
 ### Idioma
 
