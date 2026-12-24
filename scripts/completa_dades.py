@@ -398,7 +398,9 @@ def projectes(dades):
     nous = llig(cfg)['features']
     ids = {f['properties']['id'] for f in nous}
     gj = llig(dades / 'bus_interurba.geojson')
-    gj['features'] = [f for f in gj['features'] if f['properties']['id'] not in ids] + nous
+    # També es lleven els «bus:projecte:…» que ja no són a la font (p. ex. en passar a estar en servici amb un altre id)
+    gj['features'] = [f for f in gj['features']
+                      if f['properties']['id'] not in ids and not f['properties']['id'].startswith('bus:projecte:')] + nous
     desa(dades / 'bus_interurba.geojson', gj)
 
 
