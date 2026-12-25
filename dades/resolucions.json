@@ -1,0 +1,1094 @@
+{
+ "_comentari": "Què ens han acceptat de les al·legacions, per document. A la fitxa ix un botó a la dreta de l'enllaç al document. La clau de «documents» és l'URL, igual que a documentacio.csv. «estat»: acceptat, en_part, estudiara o no_acceptat. «comuns» (opcional) és el nom d'una llista de punts compartits que s'afigen al final; «altres», canvis que no havíem demanat; «intro» i «resposta», textos propis en lloc dels generals.",
+ "comuns": {
+  "estatals": [
+   {
+    "estat": "no_acceptat",
+    "tema": {
+     "ca": "Títols integrats",
+     "es": "Títulos integrados"
+    },
+    "demanavem": {
+     "ca": "Que cada comunitat autònoma poguera aplicar els seus títols integrats i els seus validadors als viatges interns, amb compensació a l’operador.",
+     "es": "Que cada comunidad autónoma pudiera aplicar sus títulos integrados y sus validadores en los viajes internos, con compensación al operador."
+    },
+    "ara": {
+     "ca": "El projecte no ho preveu.",
+     "es": "El proyecto no lo prevé."
+    }
+   },
+   {
+    "estat": "no_acceptat",
+    "tema": {
+     "ca": "Informació i dades obertes",
+     "es": "Información y datos abiertos"
+    },
+    "demanavem": {
+     "ca": "Dades obertes en GTFS, aplicació mòbil, un canal estatal únic de venda, pantalles a bord amb les pròximes parades i atenció en valencià, castellà i anglès, també per WhatsApp i Telegram.",
+     "es": "Datos abiertos en GTFS, aplicación móvil, un canal estatal único de venta, pantallas a bordo con las próximas paradas y atención en valenciano, castellano e inglés, también por WhatsApp y Telegram."
+    },
+    "ara": {
+     "ca": "L’apartat no ha canviat. Les característiques dels sistemes es deixen per als plecs de la licitació, on encara es poden incloure.",
+     "es": "El apartado no ha cambiado. Las características de los sistemas se dejan para los pliegos de la licitación, donde aún se pueden incluir."
+    }
+   }
+  ]
+ },
+ "documents": {
+  "https://cdn.avptp.org/documents/xoK9ozL7.pdf": {
+   "comuns": "estatals",
+   "punts": [
+    {
+     "estat": "acceptat",
+     "tema": {
+      "ca": "Més viatges València – Murcia (ruta 2)",
+      "es": "Más viajes València – Murcia (ruta 2)"
+     },
+     "demanavem": {
+      "ca": "3 viatges diaris per sentit. N’hi havia 3 d’anada i 2 de tornada.",
+      "es": "3 viajes diarios por sentido. Había 3 de ida y 2 de vuelta."
+     },
+     "ara": {
+      "ca": "4 viatges diaris per sentit.",
+      "es": "4 viajes diarios por sentido."
+     }
+    },
+    {
+     "estat": "acceptat",
+     "tema": {
+      "ca": "Parada fixa a Orihuela (ruta 1)",
+      "es": "Parada fija en Orihuela (ruta 1)"
+     },
+     "demanavem": {
+      "ca": "Que la València – Cartagena parara sempre a Orihuela, i no només a demanda.",
+      "es": "Que la València – Cartagena parase siempre en Orihuela, y no solo a demanda."
+     },
+     "ara": {
+      "ca": "La parada és fixa. També ho és a la ruta 9, Murcia – Torrevieja.",
+      "es": "La parada es fija. También lo es en la ruta 9, Murcia – Torrevieja."
+     }
+    },
+    {
+     "estat": "acceptat",
+     "tema": {
+      "ca": "Nom del Baix Segura",
+      "es": "Nombre de El Baix Segura"
+     },
+     "demanavem": {
+      "ca": "Corregir que la comarca es presentara com a murciana i usar la doble denominació.",
+      "es": "Corregir que la comarca se presentase como murciana y usar la doble denominación."
+     },
+     "ara": {
+      "ca": "El projecte la situa entre les comarques valencianes i l’anomena «Vega Baja / el Baix Segura», tot i que en un altre punt només diu «Vega Baja».",
+      "es": "El proyecto la sitúa entre las comarcas valencianas y la llama «Vega Baja / el Baix Segura», aunque en otro punto solo dice «Vega Baja»."
+     }
+    },
+    {
+     "estat": "en_part",
+     "tema": {
+      "ca": "Viatges interns de la ruta 1",
+      "es": "Viajes internos de la ruta 1"
+     },
+     "demanavem": {
+      "ca": "No duplicar els servicis autonòmics entre Elx, Crevillent, Albatera i Orihuela, ni entre Crevillent i Aspe.",
+      "es": "No duplicar los servicios autonómicos entre Elx, Crevillent, Albatera y Orihuela, ni entre Crevillent y Aspe."
+     },
+     "ara": {
+      "ca": "Amb esta ruta ja no es podrà viatjar entre Elx, Crevillent, Albatera i Orihuela. Crevillent – Aspe continua autoritzat i les parades es mantenen.",
+      "es": "Con esta ruta ya no se podrá viajar entre Elx, Crevillent, Albatera y Orihuela. Crevillent – Aspe sigue autorizado y las paradas se mantienen."
+     }
+    },
+    {
+     "estat": "en_part",
+     "tema": {
+      "ca": "Alacant – Murcia (ruta 4)",
+      "es": "Alacant – Murcia (ruta 4)"
+     },
+     "demanavem": {
+      "ca": "Una ruta semidirecta Murcia – Elx – Alacant, i que la Generalitat assumira els viatges del Baix Segura amb compensació.",
+      "es": "Una ruta semidirecta Murcia – Elx – Alacant, y que la Generalitat asumiera los viajes de El Baix Segura con compensación."
+     },
+     "ara": {
+      "ca": "S’han llevat els viatges d’Orihuela a Alacant, Elx i la resta de municipis fins a Redován. La ruta manté les 15 parades; Crevillent i Albatera passen a ser a demanda.",
+      "es": "Se han quitado los viajes de Orihuela a Alacant, Elx y el resto de municipios hasta Redován. La ruta mantiene las 15 paradas; Crevillent y Albatera pasan a ser a demanda."
+     }
+    },
+    {
+     "estat": "en_part",
+     "tema": {
+      "ca": "San Fulgencio – Murcia (ruta 6)",
+      "es": "San Fulgencio – Murcia (ruta 6)"
+     },
+     "demanavem": {
+      "ca": "Traspassar la ruta a la Generalitat, dins de la CV-213, amb una dotació econòmica.",
+      "es": "Traspasar la ruta a la Generalitat, dentro de la CV-213, con una dotación económica."
+     },
+     "ara": {
+      "ca": "Continua sent estatal, però perd quasi tots els viatges interns del Baix Segura i es queda sobretot per a anar a Murcia.",
+      "es": "Sigue siendo estatal, pero pierde casi todos los viajes internos de El Baix Segura y queda sobre todo para ir a Murcia."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Xàtiva i menys parades (rutes 1 i 2)",
+      "es": "Xàtiva y menos paradas (rutas 1 y 2)"
+     },
+     "demanavem": {
+      "ca": "Parar a Xàtiva i a Orihuela i llevar les parades intermèdies de la Ribera, la Costera i el Vinalopó, per a guanyar temps.",
+      "es": "Parar en Xàtiva y en Orihuela y quitar las paradas intermedias de La Ribera, La Costera y El Vinalopó, para ganar tiempo."
+     },
+     "ara": {
+      "ca": "Cap de les dos rutes para a Xàtiva i es mantenen totes les parades. La ruta 2 tampoc para a Orihuela.",
+      "es": "Ninguna de las dos rutas para en Xàtiva y se mantienen todas las paradas. La ruta 2 tampoco para en Orihuela."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Semidirecta València – Murcia (ruta 3)",
+      "es": "Semidirecta València – Murcia (ruta 3)"
+     },
+     "demanavem": {
+      "ca": "Una única parada intermèdia, a Elx.",
+      "es": "Una única parada intermedia, en Elx."
+     },
+     "ara": {
+      "ca": "Continua parant també a Elda.",
+      "es": "Sigue parando también en Elda."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Alacant – Cartagena (rutes 7 i 8)",
+      "es": "Alacant – Cartagena (rutas 7 y 8)"
+     },
+     "demanavem": {
+      "ca": "Unir-les en una semidirecta per Torrevieja i l’Altet, amb 3 viatges de dilluns a dissabte i 2 els diumenges.",
+      "es": "Unirlas en una semidirecta por Torrevieja y El Altet, con 3 viajes de lunes a sábado y 2 los domingos."
+     },
+     "ara": {
+      "ca": "Continuen separades, amb 18 parades cada una i els mateixos viatges: 2 diaris la 7 i 1 de dilluns a dissabte la 8.",
+      "es": "Siguen separadas, con 18 paradas cada una y los mismos viajes: 2 diarios la 7 y 1 de lunes a sábado la 8."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Murcia – Torrevieja (rutes 9 i 10)",
+      "es": "Murcia – Torrevieja (rutas 9 y 10)"
+     },
+     "demanavem": {
+      "ca": "Suprimir la ruta 9 i passar la directa a 4 viatges diaris.",
+      "es": "Suprimir la ruta 9 y pasar la directa a 4 viajes diarios."
+     },
+     "ara": {
+      "ca": "La ruta 9 es manté i la directa continua amb 2 viatges per sentit.",
+      "es": "La ruta 9 se mantiene y la directa sigue con 2 viajes por sentido."
+     }
+    }
+   ],
+   "altres": [
+    {
+     "ca": "Ruta nova Elx – Cartagena per Orihuela, Beniel i San Javier: 1 viatge diari per sentit.",
+     "es": "Ruta nueva Elx – Cartagena por Orihuela, Beniel y San Javier: 1 viaje diario por sentido."
+    },
+    {
+     "ca": "Ruta nova València – Caudete – Murcia: 1 viatge diari per sentit.",
+     "es": "Ruta nueva València – Caudete – Murcia: 1 viaje diario por sentido."
+    },
+    {
+     "ca": "La semidirecta València – Murcia passa d’1 a 3 viatges diaris per sentit i arriba a l’Aeroport Internacional de la Regió de Múrcia.",
+     "es": "La semidirecta València – Murcia pasa de 1 a 3 viajes diarios por sentido y llega al Aeropuerto Internacional de la Región de Murcia."
+    }
+   ]
+  },
+  "https://cdn.avptp.org/documents/z0wRGyfv.pdf": {
+   "comuns": "estatals",
+   "punts": [
+    {
+     "estat": "acceptat",
+     "tema": {
+      "ca": "Més viatges Tortosa – Vinaròs (ruta 10)",
+      "es": "Más viajes Tortosa – Vinaròs (ruta 10)"
+     },
+     "demanavem": {
+      "ca": "Passar de 10 a 12 viatges per sentit els dies feiners.",
+      "es": "Pasar de 10 a 12 viajes por sentido los días laborables."
+     },
+     "ara": {
+      "ca": "12 viatges per sentit els dies feiners i 8 els caps de setmana.",
+      "es": "12 viajes por sentido los días laborables y 8 los fines de semana."
+     }
+    },
+    {
+     "estat": "acceptat",
+     "tema": {
+      "ca": "Parada a Alcanar (ruta 12)",
+      "es": "Parada en Alcanar (ruta 12)"
+     },
+     "demanavem": {
+      "ca": "Una parada fixa entre Ulldecona i Vinaròs.",
+      "es": "Una parada fija entre Ulldecona y Vinaròs."
+     },
+     "ara": {
+      "ca": "Alcanar és parada fixa.",
+      "es": "Alcanar es parada fija."
+     }
+    },
+    {
+     "estat": "acceptat",
+     "tema": {
+      "ca": "Zaragoza – Torreblanca (ruta 6)",
+      "es": "Zaragoza – Torreblanca (ruta 6)"
+     },
+     "demanavem": {
+      "ca": "Mantindre el recorregut per la Comunitat Valenciana, per la demanda de l’estiu.",
+      "es": "Mantener el recorrido por la Comunitat Valenciana, por la demanda del verano."
+     },
+     "ara": {
+      "ca": "Es manté sense canvis.",
+      "es": "Se mantiene sin cambios."
+     }
+    },
+    {
+     "estat": "en_part",
+     "tema": {
+      "ca": "Aeroport de Castelló (ruta 3)",
+      "es": "Aeropuerto de Castellón (ruta 3)"
+     },
+     "demanavem": {
+      "ca": "Canviar la parada de Torreblanca per la de l’aeroport.",
+      "es": "Cambiar la parada de Torreblanca por la del aeropuerto."
+     },
+     "ara": {
+      "ca": "Hi ha parada fixa a l’aeroport, però també es manté la de Torreblanca, a demanda.",
+      "es": "Hay parada fija en el aeropuerto, pero también se mantiene la de Torreblanca, a demanda."
+     }
+    },
+    {
+     "estat": "en_part",
+     "tema": {
+      "ca": "Morella",
+      "es": "Morella"
+     },
+     "demanavem": {
+      "ca": "Recuperar la Castelló de la Plana – Zaragoza per Morella i la N-232, i permetre viatjar entre Castelló de la Plana i Morella.",
+      "es": "Recuperar la Castelló de la Plana – Zaragoza por Morella y la N-232, y permitir viajar entre Castelló de la Plana y Morella."
+     },
+     "ara": {
+      "ca": "No es recupera. A canvi, les rutes de Rossell comencen ara a Morella, a demanda, cap a Tortosa i cap a Vinaròs. No es podran usar per a anar de Morella a Rossell ni a Vinaròs.",
+      "es": "No se recupera. A cambio, las rutas de Rossell empiezan ahora en Morella, a demanda, hacia Tortosa y hacia Vinaròs. No se podrán usar para ir de Morella a Rossell ni a Vinaròs."
+     }
+    },
+    {
+     "estat": "en_part",
+     "tema": {
+      "ca": "Més viatges Rossell – Vinaròs (ruta 12)",
+      "es": "Más viajes Rossell – Vinaròs (ruta 12)"
+     },
+     "demanavem": {
+      "ca": "Un viatge diari més per sentit.",
+      "es": "Un viaje diario más por sentido."
+     },
+     "ara": {
+      "ca": "Continua amb un viatge per sentit, però s’afigen els divendres: ara és de dilluns a divendres.",
+      "es": "Sigue con un viaje por sentido, pero se añaden los viernes: ahora es de lunes a viernes."
+     }
+    },
+    {
+     "estat": "en_part",
+     "tema": {
+      "ca": "Racó d’Ademús (ruta 13)",
+      "es": "El Racó d’Ademús (ruta 13)"
+     },
+     "demanavem": {
+      "ca": "Que la ruta cap a Teruel començara a Ademuz, amb parada a demanda a Torrebaja.",
+      "es": "Que la ruta hacia Teruel empezase en Ademuz, con parada a demanda en Torrebaja."
+     },
+     "ara": {
+      "ca": "Continua començant a Torrebaja, però ara és obligatori coordinar els horaris amb la concessió autonòmica CV-101.",
+      "es": "Sigue empezando en Torrebaja, pero ahora es obligatorio coordinar los horarios con la concesión autonómica CV-101."
+     }
+    },
+    {
+     "estat": "en_part",
+     "tema": {
+      "ca": "Estació de l’Aldea-Amposta-Tortosa",
+      "es": "Estación de L’Aldea-Amposta-Tortosa"
+     },
+     "demanavem": {
+      "ca": "Una parada de la ruta 3 a l’entorn de l’estació de tren, com a punt d’intercanvi, per a connectar les Terres de l’Ebre amb Teruel i Segorbe.",
+      "es": "Una parada de la ruta 3 en el entorno de la estación de tren, como punto de intercambio, para conectar Terres de l’Ebre con Teruel y Segorbe."
+     },
+     "ara": {
+      "ca": "La ruta 3 no hi para, però sí sis rutes del corredor Sevilla – Màlaga – Barcelona, a demanda.",
+      "es": "La ruta 3 no para, pero sí seis rutas del corredor Sevilla – Málaga – Barcelona, a demanda."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Cuenca – Barcelona (ruta 3)",
+      "es": "Cuenca – Barcelona (ruta 3)"
+     },
+     "demanavem": {
+      "ca": "2 viatges diaris per sentit tot l’any i concentrar a Torrebaja les parades d’Arroyo Cerezo, Los Santos i Mas de Jacinto, amb transport a demanda de la Generalitat.",
+      "es": "2 viajes diarios por sentido todo el año y concentrar en Torrebaja las paradas de Arroyo Cerezo, Los Santos y Mas de Jacinto, con transporte a demanda de la Generalitat."
+     },
+     "ara": {
+      "ca": "Es mantenen les tres parades i els viatges: 2 dies a la setmana tot l’any, més 4 dies al juliol i l’agost.",
+      "es": "Se mantienen las tres paradas y los viajes: 2 días a la semana todo el año, más 4 días en julio y agosto."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Mas de Jacinto",
+      "es": "Mas de Jacinto"
+     },
+     "demanavem": {
+      "ca": "Permetre viatjar a Segorbe, Castelló de la Plana i Torreblanca.",
+      "es": "Permitir viajar a Segorbe, Castelló de la Plana y Torreblanca."
+     },
+     "ara": {
+      "ca": "Continua sense estar autoritzat.",
+      "es": "Sigue sin estar autorizado."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Rutes de Zaragoza (5 i 7)",
+      "es": "Rutas de Zaragoza (5 y 7)"
+     },
+     "demanavem": {
+      "ca": "Menys parades a la costa de Castelló i al Camp de Tarragona, per a guanyar temps, i 3 viatges diaris a la ruta 5.",
+      "es": "Menos paradas en la costa de Castelló y en el Camp de Tarragona, para ganar tiempo, y 3 viajes diarios en la ruta 5."
+     },
+     "ara": {
+      "ca": "Es mantenen totes les parades i els 2 viatges diaris de la ruta 5.",
+      "es": "Se mantienen todas las paradas y los 2 viajes diarios de la ruta 5."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Tortosa – Vinaròs fins a Peníscola (ruta 10)",
+      "es": "Tortosa – Vinaròs hasta Peníscola (ruta 10)"
+     },
+     "demanavem": {
+      "ca": "Començar la ruta a Peníscola, amb parada a Benicarló.",
+      "es": "Empezar la ruta en Peníscola, con parada en Benicarló."
+     },
+     "ara": {
+      "ca": "Continua acabant a Vinaròs.",
+      "es": "Sigue acabando en Vinaròs."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Traspàs de les rutes de Rossell (11 i 12)",
+      "es": "Traspaso de las rutas de Rossell (11 y 12)"
+     },
+     "demanavem": {
+      "ca": "Passar-les a la Generalitat de Catalunya i a la Generalitat Valenciana, amb dotació econòmica per a la valenciana.",
+      "es": "Pasarlas a la Generalitat de Catalunya y a la Generalitat Valenciana, con dotación económica para la valenciana."
+     },
+     "ara": {
+      "ca": "Continuen al corredor estatal.",
+      "es": "Siguen en el corredor estatal."
+     }
+    }
+   ],
+   "altres": [
+    {
+     "ca": "La ruta 11 cap a Tortosa té ara el segon viatge també els divendres.",
+     "es": "La ruta 11 hacia Tortosa tiene ahora el segundo viaje también los viernes."
+    },
+    {
+     "ca": "Els diumenges de juliol i agost, la ruta 3 s’haurà de coordinar amb el bus Vallanca – Torrebaja de la Generalitat.",
+     "es": "Los domingos de julio y agosto, la ruta 3 se deberá coordinar con el autobús Vallanca – Torrebaja de la Generalitat."
+    }
+   ]
+  },
+  "https://cdn.avptp.org/documents/86zqdZYe.pdf": {
+   "comuns": "estatals",
+   "punts": [
+    {
+     "estat": "acceptat",
+     "tema": {
+      "ca": "Màlaga – València sense Benidorm (ruta 14)",
+      "es": "Málaga – València sin Benidorm (ruta 14)"
+     },
+     "demanavem": {
+      "ca": "Llevar la parada de Benidorm per a fer més ràpida la semidirecta.",
+      "es": "Quitar la parada de Benidorm para hacer más rápida la semidirecta."
+     },
+     "ara": {
+      "ca": "Ja no para a Benidorm. Entre Màlaga i València només para a Granada, Murcia i Alacant.",
+      "es": "Ya no para en Benidorm. Entre Málaga y València solo para en Granada, Murcia y Alacant."
+     }
+    },
+    {
+     "estat": "en_part",
+     "tema": {
+      "ca": "Sevilla – València (ruta 15)",
+      "es": "Sevilla – València (ruta 15)"
+     },
+     "demanavem": {
+      "ca": "Llevar les parades de Benidorm i Dénia.",
+      "es": "Quitar las paradas de Benidorm y Dénia."
+     },
+     "ara": {
+      "ca": "Ja no para a Benidorm, però sí a Dénia.",
+      "es": "Ya no para en Benidorm, pero sí en Dénia."
+     }
+    },
+    {
+     "estat": "en_part",
+     "tema": {
+      "ca": "València – Girona (ruta 19)",
+      "es": "València – Girona (ruta 19)"
+     },
+     "demanavem": {
+      "ca": "Allargar fins a Girona 3 viatges diaris de la València – Barcelona.",
+      "es": "Prolongar hasta Girona 3 viajes diarios de la València – Barcelona."
+     },
+     "ara": {
+      "ca": "Una ruta nova amb 2 viatges diaris per sentit, que para a Sagunt, Castelló de la Plana, Amposta, Reus, Barcelona i Lloret de Mar.",
+      "es": "Una ruta nueva con 2 viajes diarios por sentido, que para en Sagunt, Castelló de la Plana, Amposta, Reus, Barcelona y Lloret de Mar."
+     }
+    },
+    {
+     "estat": "en_part",
+     "tema": {
+      "ca": "València – Barcelona (ruta 12)",
+      "es": "València – Barcelona (ruta 12)"
+     },
+     "demanavem": {
+      "ca": "Un mínim de 9 viatges diaris per sentit, els que hi ha ara. L’avantprojecte en garantia 5.",
+      "es": "Un mínimo de 9 viajes diarios por sentido, los que hay ahora. El anteproyecto garantizaba 5."
+     },
+     "ara": {
+      "ca": "6 tot l’any i un més del 15 de setembre al 15 de juny. Amb els 2 de Girona en són 9, o 8 a l’estiu.",
+      "es": "6 todo el año y uno más del 15 de septiembre al 15 de junio. Con los 2 de Girona son 9, u 8 en verano."
+     }
+    },
+    {
+     "estat": "en_part",
+     "tema": {
+      "ca": "Estació de l’Aldea-Amposta-Tortosa",
+      "es": "Estación de L’Aldea-Amposta-Tortosa"
+     },
+     "demanavem": {
+      "ca": "Una parada a l’entorn de l’estació de tren, com a punt d’intercanvi. Ho vam proposar per a la ruta 3 del corredor Terol – Castelló – Barcelona.",
+      "es": "Una parada en el entorno de la estación de tren, como punto de intercambio. Lo propusimos para la ruta 3 del corredor Teruel – Castellón – Barcelona."
+     },
+     "ara": {
+      "ca": "S’ha incorporat en este corredor: hi ha parada a demanda a les rutes 1, 3, 6, 8, 13 i 16.",
+      "es": "Se ha incorporado en este corredor: hay parada a demanda en las rutas 1, 3, 6, 8, 13 y 16."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Exprés a Andalusia (rutes 14 i 15)",
+      "es": "Exprés a Andalucía (rutas 14 y 15)"
+     },
+     "demanavem": {
+      "ca": "Un autobús exprés per sentit els divendres i els diumenges, de València a Granada i d’allí a Màlaga o Sevilla.",
+      "es": "Un autobús exprés por sentido los viernes y los domingos, de València a Granada y de allí a Málaga o Sevilla."
+     },
+     "ara": {
+      "ca": "No s’hi ha afegit.",
+      "es": "No se ha añadido."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Xàtiva (rutes 1, 3, 5 i 13)",
+      "es": "Xàtiva (rutas 1, 3, 5 y 13)"
+     },
+     "demanavem": {
+      "ca": "Parada fixa a Xàtiva, connectada amb el tren, en lloc de l’Alcúdia de Crespins, la Llosa de Ranes, l’Alcúdia i Alginet.",
+      "es": "Parada fija en Xàtiva, conectada con el tren, en lugar de L’Alcúdia de Crespins, La Llosa de Ranes, L’Alcúdia y Alginet."
+     },
+     "ara": {
+      "ca": "Xàtiva continua a demanda i es mantenen les altres parades.",
+      "es": "Xàtiva sigue a demanda y se mantienen las demás paradas."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Parades entre Sueca i Orihuela (rutes 6 i 9)",
+      "es": "Paradas entre Sueca y Orihuela (rutas 6 y 9)"
+     },
+     "demanavem": {
+      "ca": "Llevar les parades intermèdies i usar València i Alacant com a nodes, amb els viatges interns en línies autonòmiques.",
+      "es": "Quitar las paradas intermedias y usar València y Alacant como nodos, con los viajes internos en líneas autonómicas."
+     },
+     "ara": {
+      "ca": "Es mantenen totes.",
+      "es": "Se mantienen todas."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Gandia, Dénia, Benidorm i Elx (rutes 7, 8, 10 i 16)",
+      "es": "Gandia, Dénia, Benidorm y Elx (rutas 7, 8, 10 y 16)"
+     },
+     "demanavem": {
+      "ca": "Llevar estes parades dels viatges més llargs i passar els d’Elx a Dénia i Gandia a la concessió autonòmica CV-302.",
+      "es": "Quitar estas paradas de los viajes más largos y pasar los de Elx a Dénia y Gandia a la concesión autonómica CV-302."
+     },
+     "ara": {
+      "ca": "Les quatre rutes hi continuen parant, i els viatges d’Elx a Dénia i Gandia continuen autoritzats a la ruta 7.",
+      "es": "Las cuatro rutas siguen parando, y los viajes de Elx a Dénia y Gandia siguen autorizados en la ruta 7."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Alacant – Barcelona (ruta 11)",
+      "es": "Alacant – Barcelona (ruta 11)"
+     },
+     "demanavem": {
+      "ca": "Llevar la parada de Benidorm.",
+      "es": "Quitar la parada de Benidorm."
+     },
+     "ara": {
+      "ca": "Es manté.",
+      "es": "Se mantiene."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Sevilla – València (ruta 2)",
+      "es": "Sevilla – València (ruta 2)"
+     },
+     "demanavem": {
+      "ca": "Que la ruta començara a Gandia, sense arribar a València.",
+      "es": "Que la ruta empezase en Gandia, sin llegar a València."
+     },
+     "ara": {
+      "ca": "Continua fins a València.",
+      "es": "Sigue hasta València."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Jaén – Gandia (ruta 4)",
+      "es": "Jaén – Gandia (ruta 4)"
+     },
+     "demanavem": {
+      "ca": "3 viatges setmanals per sentit durant tot l’any.",
+      "es": "3 viajes semanales por sentido durante todo el año."
+     },
+     "ara": {
+      "ca": "Continua només els dilluns i els diumenges, del 15 de juny al 15 de setembre.",
+      "es": "Sigue solo los lunes y los domingos, del 15 de junio al 15 de septiembre."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Terrassa i Sabadell (rutes 13 i 16)",
+      "es": "Terrassa y Sabadell (rutas 13 y 16)"
+     },
+     "demanavem": {
+      "ca": "Que les dos rutes hi pararen abans d’arribar a Barcelona, i que la 16 deixara de parar a Tarragona i Manresa.",
+      "es": "Que las dos rutas parasen allí antes de llegar a Barcelona, y que la 16 dejase de parar en Tarragona y Manresa."
+     },
+     "ara": {
+      "ca": "La ruta 13 no hi passa. La 16 hi continua parant a demanda, després de Barcelona, com ja preveia l’avantprojecte.",
+      "es": "La ruta 13 no pasa por allí. La 16 sigue parando a demanda, después de Barcelona, como ya preveía el anteproyecto."
+     }
+    }
+   ],
+   "altres": [
+    {
+     "ca": "Ruta nova Úbeda – Alacant per Murcia, Orihuela i Elx: 1 viatge diari per sentit.",
+     "es": "Ruta nueva Úbeda – Alacant por Murcia, Orihuela y Elx: 1 viaje diario por sentido."
+    },
+    {
+     "ca": "Alacant – Barcelona passa d’1 a 2 viatges diaris per sentit.",
+     "es": "Alacant – Barcelona pasa de 1 a 2 viajes diarios por sentido."
+    },
+    {
+     "ca": "Liétor – València passa de 3 viatges setmanals a 1 diari, i Almería – València circularà també els caps de setmana.",
+     "es": "Liétor – València pasa de 3 viajes semanales a 1 diario, y Almería – València circulará también los fines de semana."
+    }
+   ]
+  },
+  "https://cdn.avptp.org/documents/B033HFuL.pdf": {
+   "intro": {
+    "ca": "Açò és el que ens ha respost l’EMT a les observacions que vam presentar.",
+    "es": "Esto es lo que nos ha respondido la EMT a las observaciones que presentamos."
+   },
+   "resposta": {
+    "ca": "Resposta de l’EMT:",
+    "es": "Respuesta de la EMT:"
+   },
+   "punts": [
+    {
+     "estat": "acceptat",
+     "tema": {
+      "ca": "Línia 42 fins a Tarongers",
+      "es": "Línea 42 hasta Tarongers"
+     },
+     "demanavem": {
+      "ca": "Allargar la nova línia 42, l’actual 40, per l’avinguda dels Tarongers fins a Tarongers – Ernest Lluch o Beteró.",
+      "es": "Prolongar la nueva línea 42, la actual 40, por la avenida dels Tarongers hasta Tarongers – Ernest Lluch o Beteró."
+     },
+     "ara": {
+      "ca": "Ho veu positiu i ho incorporarà al Pla, fins a Tarongers – Ernest Lluch.",
+      "es": "Lo ve positivo y lo incorporará al Plan, hasta Tarongers – Ernest Lluch."
+     }
+    },
+    {
+     "estat": "acceptat",
+     "tema": {
+      "ca": "Línia 35 fins al Parc d’Aiora",
+      "es": "Línea 35 hasta el Parc d’Aiora"
+     },
+     "demanavem": {
+      "ca": "Allargar-la pel carrer de Guillem Anglesola fins al Parc d’Aiora, on connecta amb el metro.",
+      "es": "Prolongarla por la calle de Guillem Anglesola hasta el Parc d’Aiora, donde conecta con el metro."
+     },
+     "ara": {
+      "ca": "S’inclourà en la pròxima versió del Pla.",
+      "es": "Se incluirá en la próxima versión del Plan."
+     }
+    },
+    {
+     "estat": "acceptat",
+     "tema": {
+      "ca": "Carril bus de Colón",
+      "es": "Carril bus de Colón"
+     },
+     "demanavem": {
+      "ca": "Tornar a segregar-lo del trànsit.",
+      "es": "Volver a segregarlo del tráfico."
+     },
+     "ara": {
+      "ca": "La proposta s’inclourà en un futur Pla del Centre de carrils bus. No dona cap data.",
+      "es": "La propuesta se incluirá en un futuro Plan del Centro de carriles bus. No da ninguna fecha."
+     }
+    },
+    {
+     "estat": "en_part",
+     "tema": {
+      "ca": "Línia 95, Natzaret i la Marina",
+      "es": "Línea 95, Natzaret y la Marina"
+     },
+     "demanavem": {
+      "ca": "Mantindre la connexió de Natzaret amb la platja, amb la 95 pel camí de les Moreres i sense entrar a l’interior del barri ni al PAI del Grau.",
+      "es": "Mantener la conexión de Natzaret con la playa, con la 95 por el camino de Moreras y sin entrar en el interior del barrio ni en el PAI del Grau."
+     },
+     "ara": {
+      "ca": "La connexió es manté, però amb la línia 94, que s’allargarà per les Moreres i Natzaret fins a la Marina. La 95 acabarà a la prolongació de l’Albereda.",
+      "es": "La conexión se mantiene, pero con la línea 94, que se prolongará por Moreras y Natzaret hasta la Marina. La 95 acabará en la prolongación de la Alameda."
+     }
+    },
+    {
+     "estat": "en_part",
+     "tema": {
+      "ca": "Blasco Ibáñez",
+      "es": "Blasco Ibáñez"
+     },
+     "demanavem": {
+      "ca": "Fer el projecte de segregació total, que ja tenia subvenció europea.",
+      "es": "Hacer el proyecto de segregación total, que ya tenía subvención europea."
+     },
+     "ara": {
+      "ca": "Descarta el BRT, però proposa segregar el carril bus i donar prioritat als semàfors.",
+      "es": "Descarta el BRT, pero propone segregar el carril bus y dar prioridad en los semáforos."
+     }
+    },
+    {
+     "estat": "en_part",
+     "tema": {
+      "ca": "Carril bus d’Antonio Ferrandis",
+      "es": "Carril bus de Antonio Ferrandis"
+     },
+     "demanavem": {
+      "ca": "Corregir el Pla, que el dona per segregat, i segregar-lo.",
+      "es": "Corregir el Plan, que lo da por segregado, y segregarlo."
+     },
+     "ara": {
+      "ca": "Accepta que no està segregat, però no es compromet a segregar-lo.",
+      "es": "Acepta que no está segregado, pero no se compromete a segregarlo."
+     }
+    },
+    {
+     "estat": "en_part",
+     "tema": {
+      "ca": "Prioritat als semàfors",
+      "es": "Prioridad en los semáforos"
+     },
+     "demanavem": {
+      "ca": "Més sensors perquè els autobusos tinguen prioritat.",
+      "es": "Más sensores para que los autobuses tengan prioridad."
+     },
+     "ara": {
+      "ca": "El Pla prioritza l’autobús a les cruïlles on es perd més temps. A la resta no preveu canvis generals.",
+      "es": "El Plan prioriza el autobús en los cruces donde se pierde más tiempo. En el resto no prevé cambios generales."
+     }
+    },
+    {
+     "estat": "en_part",
+     "tema": {
+      "ca": "Web i pantalles",
+      "es": "Web y pantallas"
+     },
+     "demanavem": {
+      "ca": "Renovar el web, integrar-hi EMT València Info i posar una segona pantalla a la part de darrere dels autobusos.",
+      "es": "Renovar la web, integrar en ella EMT València Info y poner una segunda pantalla en la parte trasera de los autobuses."
+     },
+     "ara": {
+      "ca": "Diu que el web ja és nou i que els autobusos nous portaran més pantalles. No diu res d’EMT València Info.",
+      "es": "Dice que la web ya es nueva y que los autobuses nuevos llevarán más pantallas. No dice nada de EMT València Info."
+     }
+    },
+    {
+     "estat": "en_part",
+     "tema": {
+      "ca": "Futura línia 11 de tramvia",
+      "es": "Futura línea 11 de tranvía"
+     },
+     "demanavem": {
+      "ca": "Coordinar amb el tramvia les propostes de l’avinguda del Port i del carrer de Menorca.",
+      "es": "Coordinar con el tranvía las propuestas de la avenida del Puerto y de la calle Menorca."
+     },
+     "ara": {
+      "ca": "Diu que ja ho té en compte: el tramvia aniria per Joan Verdeguer i, a Menorca, l’autobús usaria la mateixa plataforma. No canvia les propostes.",
+      "es": "Dice que ya lo tiene en cuenta: el tranvía iría por Joan Verdeguer y, en Menorca, el autobús usaría la misma plataforma. No cambia las propuestas."
+     }
+    },
+    {
+     "estat": "estudiara",
+     "tema": {
+      "ca": "Parada de la línia 31",
+      "es": "Parada de la línea 31"
+     },
+     "demanavem": {
+      "ca": "Traslladar la parada Estació del Cabanyal a la de Blasco Ibáñez – Serradora, on ja para la 81, per a no haver de triar entre dos parades.",
+      "es": "Trasladar la parada Estació del Cabanyal a la de Blasco Ibáñez – Serradora, donde ya para la 81, para no tener que elegir entre dos paradas."
+     },
+     "ara": {
+      "ca": "Ho analitzarà amb l’operativa de les dos línies.",
+      "es": "Lo analizará con la operativa de las dos líneas."
+     }
+    },
+    {
+     "estat": "estudiara",
+     "tema": {
+      "ca": "Carril bus al carrer de Xàtiva",
+      "es": "Carril bus en la calle Xàtiva"
+     },
+     "demanavem": {
+      "ca": "Un carril bus entre el carrer del Convent de Jerusalem i el de Jesús.",
+      "es": "Un carril bus entre la calle del Convento de Jerusalén y la de Jesús."
+     },
+     "ara": {
+      "ca": "Ho estudiarà quan estiguen definits el metro, les rodalies i la plaça de l’Ajuntament.",
+      "es": "Lo estudiará cuando estén definidos el metro, las cercanías y la plaza del Ayuntamiento."
+     }
+    },
+    {
+     "estat": "estudiara",
+     "tema": {
+      "ca": "Carrils bici del Port i de Balears",
+      "es": "Carriles bici del Puerto y de Baleares"
+     },
+     "demanavem": {
+      "ca": "Passar el de l’avinguda del Port de la vorera a la calçada i evitar que el de Balears quede enmig de la vorera.",
+      "es": "Pasar el de la avenida del Puerto de la acera a la calzada y evitar que el de Baleares quede en medio de la acera."
+     },
+     "ara": {
+      "ca": "La ubicació exacta es decidirà en els projectes constructius.",
+      "es": "La ubicación exacta se decidirá en los proyectos constructivos."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Canvi de números de les línies",
+      "es": "Cambio de números de las líneas"
+     },
+     "demanavem": {
+      "ca": "Mantindre els números de les línies 6, 8, 10, 11, 12 i 30, o aplicar un criteri a tota la xarxa.",
+      "es": "Mantener los números de las líneas 6, 8, 10, 11, 12 y 30, o aplicar un criterio a toda la red."
+     },
+     "ara": {
+      "ca": "Manté el canvi perquè creu que evita confusions amb els recorreguts antics.",
+      "es": "Mantiene el cambio porque cree que evita confusiones con los recorridos antiguos."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Explicació dels canvis",
+      "es": "Explicación de los cambios"
+     },
+     "demanavem": {
+      "ca": "Justificar cada canvi de línia: la millora, el motiu i les alternatives.",
+      "es": "Justificar cada cambio de línea: la mejora, el motivo y las alternativas."
+     },
+     "ara": {
+      "ca": "Considera que les propostes ja estan prou justificades.",
+      "es": "Considera que las propuestas ya están bastante justificadas."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Recorregut de la línia 42",
+      "es": "Recorrido de la línea 42"
+     },
+     "demanavem": {
+      "ca": "Un servici més exprés pel recorregut de la L10 de Metrovalència, amb menys parades, i mantindre el número 40.",
+      "es": "Un servicio más exprés por el recorrido de la L10 de Metrovalencia, con menos paradas, y mantener el número 40."
+     },
+     "ara": {
+      "ca": "Manté el traçat nou, que passarà pel futur Parc Central, i no vol reduir parades.",
+      "es": "Mantiene el trazado nuevo, que pasará por el futuro Parque Central, y no quiere reducir paradas."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Nova línia 43",
+      "es": "Nueva línea 43"
+     },
+     "demanavem": {
+      "ca": "No crear-la i reforçar la 58, o passar-la per la zona ja construïda de Turianova i pel carrer de Malilla.",
+      "es": "No crearla y reforzar la 58, o pasarla por la zona ya construida de Turianova y por la calle de Malilla."
+     },
+     "ara": {
+      "ca": "La manté per a donar servici a les més de 6.000 vivendes previstes on se soterraran les vies.",
+      "es": "La mantiene para dar servicio a las más de 6.000 viviendas previstas donde se soterrarán las vías."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Línia 23",
+      "es": "Línea 23"
+     },
+     "demanavem": {
+      "ca": "Un pas sobre o davall de les vies per a no rodejar per Natzaret, i menys parades dins del Bulevard Sud.",
+      "es": "Un paso sobre o bajo las vías para no rodear por Natzaret, y menos paradas dentro del Bulevar Sur."
+     },
+     "ara": {
+      "ca": "El pas no és objecte del Pla. Descarta la circular C23: la 23 manté el recorregut actual i passarà cada 30 minuts.",
+      "es": "El paso no es objeto del Plan. Descarta la circular C23: la 23 mantiene el recorrido actual y pasará cada 30 minutos."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Nova línia 44",
+      "es": "Nueva línea 44"
+     },
+     "demanavem": {
+      "ca": "Allargar-la cap a l’oest fins al metro de Safranar o Sant Isidre, o fins a l’hospital Doctor Peset.",
+      "es": "Prolongarla hacia el oeste hasta el metro de Safranar o Sant Isidre, o hasta el hospital Doctor Peset."
+     },
+     "ara": {
+      "ca": "Manté el traçat, segons l’anàlisi de la càrrega de viatgers de la línia 99.",
+      "es": "Mantiene el trazado, según el análisis de la carga de viajeros de la línea 99."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Línia 16",
+      "es": "Línea 16"
+     },
+     "demanavem": {
+      "ca": "Arribar fins a Alfara del Patriarca, una parada nova a Tavernes Blanques i acabar a l’Estació del Nord.",
+      "es": "Llegar hasta Alfara del Patriarca, una parada nueva en Tavernes Blanques y acabar en la Estació del Nord."
+     },
+     "ara": {
+      "ca": "Fora de València depén de l’ATMV. Al centre, diu que no es podria regular la línia i se saturaria Colón.",
+      "es": "Fuera de València depende de la ATMV. En el centro, dice que no se podría regular la línea y se saturaría Colón."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Línies 8/58 i 11/51",
+      "es": "Líneas 8/58 y 11/51"
+     },
+     "demanavem": {
+      "ca": "Intercanviar els recorreguts del nord: la 58 a Benimaclet i la 51 als Orriols.",
+      "es": "Intercambiar los recorridos del norte: la 58 a Benimaclet y la 51 a Orriols."
+     },
+     "ara": {
+      "ca": "Els manté, perquè hi ha més viatges entre Malilla i els Orriols que entre Patraix i els Orriols.",
+      "es": "Los mantiene, porque hay más viajes entre Malilla y Orriols que entre Patraix y Orriols."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Línia 96",
+      "es": "Línea 96"
+     },
+     "demanavem": {
+      "ca": "No duplicar la 92 i la 93 i usar eixos autobusos per a reforçar altres línies.",
+      "es": "No duplicar la 92 y la 93 y usar esos autobuses para reforzar otras líneas."
+     },
+     "ara": {
+      "ca": "La manté: diu que reforça línies molt carregades i evita transbordaments.",
+      "es": "La mantiene: dice que refuerza líneas muy cargadas y evita transbordos."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Línia 63",
+      "es": "Línea 63"
+     },
+     "demanavem": {
+      "ca": "Allargar-la fins a À Punt i l’ETSE de Burjassot, amb un conveni amb l’ATMV i l’Ajuntament.",
+      "es": "Prolongarla hasta À Punt y la ETSE de Burjassot, con un convenio con la ATMV y el Ayuntamiento."
+     },
+     "ara": {
+      "ca": "Diu que les competències de l’ATMV queden fora del Pla.",
+      "es": "Dice que las competencias de la ATMV quedan fuera del Plan."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Línia 65",
+      "es": "Línea 65"
+     },
+     "demanavem": {
+      "ca": "Que recórrega la Ciutat de l’Artista Faller, com fa la 12.",
+      "es": "Que recorra la Ciutat de l’Artista Faller, como hace la 12."
+     },
+     "ara": {
+      "ca": "Diu que eixe servici el farà la futura línia 45.",
+      "es": "Dice que ese servicio lo hará la futura línea 45."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Carrer de Sant Vicent",
+      "es": "Calle San Vicente"
+     },
+     "demanavem": {
+      "ca": "Mantindre un carril exclusiu per a l’autobús i el taxi també de baixada.",
+      "es": "Mantener un carril exclusivo para el autobús y el taxi también de bajada."
+     },
+     "ara": {
+      "ca": "L’obra es fa com estava prevista, per a no perdre els fons europeus. Després analitzarà altres opcions.",
+      "es": "La obra se hace como estaba prevista, para no perder los fondos europeos. Después analizará otras opciones."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Obres de Pérez Galdós i Giorgeta",
+      "es": "Obras de Pérez Galdós y Giorgeta"
+     },
+     "demanavem": {
+      "ca": "Adaptar les obres en marxa a les cruïlles que proposa el Pla abans d’executar-les.",
+      "es": "Adaptar las obras en marcha a los cruces que propone el Plan antes de ejecutarlas."
+     },
+     "ara": {
+      "ca": "Diu que no es poden modificar, pels terminis dels fons europeus.",
+      "es": "Dice que no se pueden modificar, por los plazos de los fondos europeos."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Carril bus a López Piñero",
+      "es": "Carril bus en López Piñero"
+     },
+     "demanavem": {
+      "ca": "Crear-ne un.",
+      "es": "Crear uno."
+     },
+     "ara": {
+      "ca": "Diu que l’avinguda no complix els criteris del Pla.",
+      "es": "Dice que la avenida no cumple los criterios del Plan."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Tarifes i transbordaments",
+      "es": "Tarifas y transbordos"
+     },
+     "demanavem": {
+      "ca": "Integrar el Bonobús Plus en els títols de l’ATMV, transbordaments il·limitats amb la SUMA 10 i transbordament amb el bitllet senzill.",
+      "es": "Integrar el Bonobús Plus en los títulos de la ATMV, transbordos ilimitados con la SUMA 10 y transbordo con el billete sencillo."
+     },
+     "ara": {
+      "ca": "Diu que la integració no és competència seua i que vol prioritzar els títols de molts viatges.",
+      "es": "Dice que la integración no es competencia suya y que quiere priorizar los títulos de muchos viajes."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Màquines de recàrrega al carrer",
+      "es": "Máquinas de recarga en la calle"
+     },
+     "demanavem": {
+      "ca": "Posar-ne als punts amb més viatgers.",
+      "es": "Ponerlas en los puntos con más viajeros."
+     },
+     "ara": {
+      "ca": "Ho descarta pel vandalisme, la seguretat i la instal·lació.",
+      "es": "Lo descarta por el vandalismo, la seguridad y la instalación."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Pujar més de pressa",
+      "es": "Subir más rápido"
+     },
+     "demanavem": {
+      "ca": "Una tercera validadora a l’entrada i poder pujar per la porta central als articulats.",
+      "es": "Una tercera validadora en la entrada y poder subir por la puerta central en los articulados."
+     },
+     "ara": {
+      "ca": "Diu que les dos validadores actuals són suficients i que obrir més portes obliga a vigilar més el frau.",
+      "es": "Dice que las dos validadoras actuales son suficientes y que abrir más puertas obliga a vigilar más el fraude."
+     }
+    },
+    {
+     "estat": "no_acceptat",
+     "tema": {
+      "ca": "Parades massa pròximes",
+      "es": "Paradas demasiado próximas"
+     },
+     "demanavem": {
+      "ca": "Suprimir o moure les que estan a menys de 300 metres i crear més multiparades.",
+      "es": "Suprimir o mover las que están a menos de 300 metros y crear más multiparadas."
+     },
+     "ara": {
+      "ca": "No preveu una reducció general, per a mantindre l’accessibilitat, i diu que falta espai per a més multiparades.",
+      "es": "No prevé una reducción general, para mantener la accesibilidad, y dice que falta espacio para más multiparadas."
+     }
+    }
+   ]
+  }
+ }
+}

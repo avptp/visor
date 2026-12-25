@@ -423,6 +423,7 @@
   ],
   "metadades": "dades/metadades.json",
   "resums": "dades/resums.json",
+  "resolucions": "dades/resolucions.json",
   "documentacio": [
     "dades/documentacio.csv"
   ],

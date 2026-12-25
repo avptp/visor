@@ -1142,6 +1142,42 @@
     return text ? `<section class="observacio"><h3>${esc(t('observacio'))}</h3><p>${esc(text)}</p></section>` : '';
   }
 
+  // Què ens han acceptat de les al·legacions d'un document (dades/resolucions.json): botó al costat del PDF i finestra
+  const ICONA_RES = {
+    acceptat: '<circle cx="10" cy="10" r="9" fill="#1f7d85"/><path d="M5.8 10.300l2.900 2.900 5.500-6" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>',
+    en_part: '<circle cx="10" cy="10" r="8" fill="#fff" stroke="#b86a00" stroke-width="2"/><path d="M10 2a8 8 0 0 0 0 16z" fill="#b86a00"/>',
+    estudiara: '<circle cx="10" cy="10" r="8" fill="#fff" stroke="#2b4c9a" stroke-width="2"/><path d="M10 5.500V10l3 2" fill="none" stroke="#2b4c9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    no_acceptat: '<circle cx="10" cy="10" r="9" fill="#30364b"/><path d="M6.700 6.700l6.600 6.600M13.300 6.700l-6.600 6.600" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/>',
+    altres: '<circle cx="10" cy="10" r="8" fill="#fff" stroke="#586069" stroke-width="2"/><path d="M10 6v8M6 10h8" stroke="#586069" stroke-width="2" stroke-linecap="round"/>',
+  };
+  const icona = (k) => `<svg viewBox="0 0 20 20" aria-hidden="true">${ICONA_RES[k]}</svg>`;
+
+  function mostraResolucio(url, titol) {
+    const r = E.resolucions?.documents?.[url];
+    if (!r) return;
+    let dlg = $('#resolucio');
+    if (!dlg) {
+      dlg = document.createElement('dialog');
+      dlg.id = 'resolucio';
+      dlg.setAttribute('aria-labelledby', 'resolucio-titol');
+      document.body.appendChild(dlg);
+      dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-tanca-resolucio]')) dlg.close(); });
+    }
+    const punts = [...(r.punts || []), ...(E.resolucions.comuns?.[r.comuns] || [])];
+    const resposta = tx(r.resposta) || t('res_ara');
+    const grup = (estat, n, cos, obert) => (n ? `<details class="res-grup"${obert ? ' open' : ''}><summary>${icona(estat)}<span>${esc(t(`res_${estat}`))}</span> <span class="n">${n}</span></summary>${cos}</details>` : '');
+    const grups = ['acceptat', 'en_part', 'estudiara', 'no_acceptat'].map((estat) => {
+      const l = punts.filter((x) => x.estat === estat);
+      return grup(estat, l.length, `<ul class="res-llista">${l.map((x) => `<li><h3>${esc(tx(x.tema))}</h3><p><span>${esc(t('res_demanavem'))}</span> ${esc(tx(x.demanavem))}</p><p><strong>${esc(resposta)}</strong> ${esc(tx(x.ara))}</p></li>`).join('')}</ul>`, estat === 'acceptat');
+    }).join('');
+    const altres = r.altres || [];
+    dlg.innerHTML = `<header class="res-cap"><div><h2 id="resolucio-titol">${esc(t('resolucio'))}</h2><p>${esc(titol)}</p></div>
+      <button type="button" class="tanca" data-tanca-resolucio aria-label="${esc(t('tanca'))}" title="${esc(t('tanca'))}">${SVG_TANCA}</button></header>
+      <div class="res-cos"><p class="res-intro">${esc(tx(r.intro) || t('res_intro'))}</p>${grups}${grup('altres', altres.length, `<ul class="res-llista">${altres.map((x) => `<li><p>${esc(tx(x))}</p></li>`).join('')}</ul>`)}</div>`;
+    if (!dlg.open) dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', '');
+    $('.res-cos', dlg).scrollTop = 0;
+  }
+
   function liniesAgrupades(ids) {
     const perServei = new Map();
     for (const id of ids) {
@@ -1215,9 +1251,11 @@
     const esPdf = tipus === 'pdf' || /\.pdf($|[?#])/i.test(url);
     const premsa = esPremsa(d);
     const format = premsa ? t('format_premsa') : esPdf ? 'PDF' : 'Web';
-    return `<a class="doc-enllac" href="${esc(url)}" target="_blank" rel="noopener">
+    const enllac = `<a class="doc-enllac" href="${esc(url)}" target="_blank" rel="noopener">
       <span class="doc-format ${premsa ? 'premsa' : esPdf ? 'pdf' : ''}" aria-hidden="true">${esc(format)}</span>
       <span><strong>${esc(titol || url)}</strong>${metaHtml}${desc ? `<small>${esc(desc)}</small>` : ''}</span></a>`;
+    if (!E.resolucions?.documents?.[d.url]) return enllac;
+    return `<div class="doc-fila">${enllac}<button type="button" class="doc-resolucio" aria-haspopup="dialog" data-resolucio="${esc(d.url)}" data-titol="${esc(titol)}">${icona('acceptat')}<span>${esc(t('resolucio'))}</span></button></div>`;
   }
 
   // Dades addicionals de l'element. L'identificador (per a lligar-hi documentació al
@@ -1777,6 +1815,7 @@
     const [resultats] = await Promise.all([
       Promise.allSettled((E.cfg.fitxers || []).map(carregaGeojson)),
       carregaDocs(E.cfg.documentacio),
+      E.cfg.resolucions && fetch(E.cfg.resolucions, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((r) => { E.resolucions = r; }).catch(() => { /* sense resolucions */ }),
       carregaLimit(),
       carregaNovetats(),
       E.cfg.metadades ? fetch(E.cfg.metadades, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).then((m) => { E.meta = m; }).catch(() => {}) : null,
@@ -1821,11 +1860,13 @@
       }
       const parada = e.target.closest('[data-parada]');
       if (parada) { enfocaParada(parada.dataset.parada); return; }
+      const res = e.target.closest('[data-resolucio]');
+      if (res) { mostraResolucio(res.dataset.resolucio, res.dataset.titol); return; }
       const b = e.target.closest('[data-id]');
       if (b) selecciona(b.dataset.id, { enfoca: true });
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && E.sel && document.activeElement !== $('#cerca')) tancaFitxa();
+      if (e.key === 'Escape' && E.sel && !$('dialog[open]') && document.activeElement !== $('#cerca')) tancaFitxa();
     });
     const obreHash = () => {
       const id = decodeURIComponent(location.hash.slice(1));

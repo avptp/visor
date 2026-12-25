@@ -2,10 +2,11 @@
   "_comentari": "Novetats que es mostren en obrir el visor, una sola vegada per persona. Quan es pugen canvis nous, cal canviar l'«id» i substituir les llistes pels canvis nous. «solucions» s'agrupa davall de «Solució de problemes de funcionament».",
   "novetats": [
     {
-      "id": "2026-12-25",
+      "id": "2026-12-25-2",
       "data": "2026-12-25",
       "canvis": {
         "ca": [
+          "Al costat de les nostres al·legacions, un botó obri què ens han acceptat i què no. Ja hi és per a tres corredors estatals d’autobús (València – Alacant – Múrcia, Terol – Castelló – Barcelona i Sevilla – Màlaga – Barcelona) i per al Pla Director de l’EMT València.",
           "Cinc corredors estatals d’autobús, adaptats als projectes definitius del Ministeri: noves rutes Elx – Cartagena, València – Caudete – Murcia, Úbeda – Alacant i València – Girona, i parades noves a Morella, l’aeroport de Castelló i Sagunt.",
           "Nova vista «Sistemes de lloguer de bicicletes»: municipis amb sistema públic, operadors i nombre d’estacions fixes.",
           "Dèsset xarxes més d’autobús urbà: Alboraia, el Campello, Catarroja, Godella, Manises, Montcada, Mutxamel, Paterna, la Pobla de Farnals, la Pobla de Vallbona, Puçol, Riba-roja de Túria, Silla, Sueca, Torrent, Villena i Xixona.",
@@ -14,6 +15,7 @@
           "Nou estat «Proposta AVPTP» al filtre d’estat, desactivat d’inici: les propostes de l’associació es dibuixaran amb ratlla-punt."
         ],
         "es": [
+          "Junto a nuestras alegaciones, un botón abre qué nos han aceptado y qué no. Ya está para tres corredores estatales de autobús (Valencia – Alicante – Murcia, Teruel – Castellón – Barcelona y Sevilla – Málaga – Barcelona) y para el Plan Director de la EMT Valencia.",
           "Cinco corredores estatales de autobús, adaptados a los proyectos definitivos del Ministerio: nuevas rutas Elx – Cartagena, València – Caudete – Murcia, Úbeda – Alacant y València – Girona, y paradas nuevas en Morella, el aeropuerto de Castellón y Sagunt.",
           "Nueva vista «Sistemas de alquiler de bicicletas»: municipios con sistema público, operadores y número de estaciones fijas.",
           "Diecisiete redes más de autobús urbano: Alboraia, El Campello, Catarroja, Godella, Manises, Montcada, Mutxamel, Paterna, La Pobla de Farnals, La Pobla de Vallbona, Puçol, Riba-roja de Túria, Silla, Sueca, Torrent, Villena y Xixona.",

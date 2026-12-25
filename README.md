@@ -287,6 +287,15 @@ A la barra lateral, després de «Mapa de fons», el botó «Fitxes d'al·legaci
 - Els resums de cada document (context, objecte, punts principals i conclusió; o resum i posició de l'AVPTP per a les notícies) són a `dades/resums.json`, indexats per l'URL del document. Un document sense resum ix només amb el títol, la descripció i l'enllaç. Els resums estan en valencià.
 - Les fitxes es fan en l'idioma del visor i s'actualitzen soles amb `documentacio.csv`. Si el mapa de fons no es pot carregar, els mapes ixen sobre fons llis. L'adreça del peu és la de `urlVisor` de `config.json`.
 
+## Què ens han acceptat de les al·legacions
+
+A la fitxa, a la dreta d'alguns documents, el botó «Què ens han acceptat» obri una finestra amb el que demanàvem i la resposta, agrupat en acceptat, acceptat en part, s'estudiarà i no acceptat. Els textos són a `dades/resolucions.json`, en valencià i castellà. El botó ix si l'URL del document (la mateixa de `documentacio.csv`) és a `documents`:
+
+- `punts`: llista amb `estat` (`acceptat`, `en_part`, `estudiara` o `no_acceptat`), `tema`, `demanavem` i `ara` (la resposta).
+- `altres` (opcional): canvis que no havíem demanat.
+- `comuns` (opcional): nom d'una llista de punts compartits entre documents, definida al `comuns` general.
+- `intro` i `resposta` (opcionals): textos propis en lloc de «Hem comparat el projecte…» i «Ara:».
+
 ## Comentaris sobre el visor
 
 El botó «Comentaris» (a baix a la dreta) obri un menú amb tres opcions: **Millora**, **Error** i **Altres**. Cada una obri el programa de correu amb un missatge a l'adreça de `comentaris.correu` de `config.json` (`contacte@avptp.org`), amb l'assumpte «[Visor] Millora», «[Visor] Error»… i, al cos, l'adreça del visor en eixe moment (amb l'element seleccionat) i el navegador. El menú avisa que és només per al funcionament del visor, no per a propostes de transport públic. Si s'esborra `comentaris` de `config.json`, el botó no apareix.
@@ -342,7 +351,7 @@ Si algun nom ix malament, la correcció de fons és editar-lo a OpenStreetMap: O
 - **Corredors, concessions i servicis de tren:** es traduïxen («Corredor València – Alacant – Múrcia», «Rodalies Alacant-Múrcia», «València – Sagunt – Terol – Saragossa»), en cada llengua.
 - **Noms propis** que porten el d'un municipi (Universidad de Alicante, Aeropuerto de Castellón, noms de carrers): es deixen com són.
 
-`scripts/llibre_estil.py` ho aplica a `dades/` al final de `completa_dades.py`; per a afegir un nom, cal posar-lo a la llista `MUNICIPIS`. Els textos escrits a mà (`resums.json`, `novetats.json`, `documentacio.csv`) s'han d'escriure ja amb esta norma. El cercador de municipis també troba els noms en castellà i els tradicionals en valencià («Oriola», «Elche»), encara que no es mostren.
+`scripts/llibre_estil.py` ho aplica a `dades/` al final de `completa_dades.py`; per a afegir un nom, cal posar-lo a la llista `MUNICIPIS`. Els textos escrits a mà (`resums.json`, `resolucions.json`, `novetats.json`, `documentacio.csv`) s'han d'escriure ja amb esta norma. El cercador de municipis també troba els noms en castellà i els tradicionals en valencià («Oriola», «Elche»), encara que no es mostren.
 
 ### Delimitació de la Comunitat
 
