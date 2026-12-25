@@ -429,6 +429,9 @@ def main():
     copia_limit = AQUI / 'limit_cv.geojson'
     if copia_limit.exists():
         (dades / 'limit_cv.geojson').write_text(copia_limit.read_text(encoding='utf-8'), encoding='utf-8')
+    # Noms dels municipis segons el llibre d'estil
+    import llibre_estil
+    llibre_estil.aplica(dades)
     # Municipis, comarques i províncies, i per quins municipis passa cada element (cerca i integració tarifària)
     import territori
     cfg = llig(dades / 'config.json')

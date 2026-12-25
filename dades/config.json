@@ -59,9 +59,13 @@
     }
   ],
   "etiquetesMapa": {
-    "_comentari": "Mapes vectorials: els noms es mostren en este idioma (camp name:ca d'OpenStreetMap) i, si no n'hi ha, amb el nom oficial. «substitucions» canvia un nom concret per un altre.",
+    "_comentari": "Mapes vectorials: les ciutats i pobles es mostren amb la denominació oficial (la valenciana, si és doble) i la resta de noms, en este idioma (camp name:ca d'OpenStreetMap). «substitucions» canvia un nom concret per un altre.",
     "idioma": "ca",
-    "substitucions": {}
+    "substitucions": {
+      "Muro de Alcoy": "Muro d'Alcoi",
+      "Villanueva de Castellón": "Castelló",
+      "Sant Sebastià": "Donostia / San Sebastián"
+    }
   },
   "maplibre": {
     "_comentari": "Llibreries per als mapes vectorials. Només es baixen si se'n tria un.",
@@ -148,7 +152,7 @@
     },
     "rodalies_alacant": {
       "nom": {
-        "ca": "Rodalies Alacant-Murcia",
+        "ca": "Rodalies Alacant-Múrcia",
         "es": "Cercanías Murcia/Alicante"
       },
       "logo": "img/logos/rodalies_valencia.webp",
@@ -248,7 +252,7 @@
       },
       "detall": {
         "ca": "Concessions de l’àrea metropolitana de València",
-        "es": "Concesiones del área metropolitana de Valencia"
+        "es": "Concesiones del área metropolitana de València"
       },
       "color": "#E8870E",
       "gruix": 2.2,

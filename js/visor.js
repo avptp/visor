@@ -352,17 +352,23 @@
     return promesaMaplibre;
   }
 
-  // Noms del mapa vectorial en l'idioma configurat (name:ca), amb el nom oficial si no n'hi ha
+  /* Noms del mapa vectorial. Els municipis i pobles porten la denominació oficial (camp name) i, quan és doble
+   * («Alacant / Alicante»), només la valenciana. La resta (països, mars, comarques…), en l'idioma configurat
+   * (name:ca), amb el nom oficial si no n'hi ha. */
   function idiomaEtiquetes(gl) {
     const cfg = E.cfg.etiquetesMapa || {};
     const nom = ['coalesce', ['get', `name:${cfg.idioma || 'ca'}`], ['get', 'name']];
     const subs = Object.entries(cfg.substitucions || {}).filter(([k]) => !k.startsWith('_'));
-    const text = subs.length ? ['match', nom, ...subs.flat(), nom] : nom;
+    const oficial = ['coalesce', ['get', 'name:latin'], ['get', 'name']];
+    const poblacio = ['match', ['get', 'class'], ['city', 'town', 'village'], ['case', ['in', '/', oficial], nom, oficial], nom];
+    const amb = (n) => (subs.length ? ['match', n, ...subs.flat(), n] : n);
     for (const capa of gl.getStyle().layers || []) {
       if (capa.type !== 'symbol') continue;
       const actual = gl.getLayoutProperty(capa.id, 'text-field');
       // Només les etiquetes amb nom (no els números de carretera)
-      if (actual && /name/.test(JSON.stringify(actual))) gl.setLayoutProperty(capa.id, 'text-field', text);
+      if (actual && /name/.test(JSON.stringify(actual))) {
+        gl.setLayoutProperty(capa.id, 'text-field', amb(capa['source-layer'] === 'place' ? poblacio : nom));
+      }
     }
   }
 
@@ -872,6 +878,16 @@
     return promTerritori;
   }
 
+  const NOMS_TRADICIONALS = {
+    ademuz: 'Ademús', alguena: "l'Alguenya", aspe: 'Asp', ayora: 'Aiora', bunol: 'Bunyol', chelva: 'Xelva', cheste: 'Xest', chiva: 'Xiva',
+    enguera: 'Énguera', jerica: 'Xèrica', orihuela: 'Oriola', 'pilar-de-la-horadada': 'el Pilar de la Foradada', 'san-fulgencio': 'Sant Fulgenci',
+    segorbe: 'Sogorb', torrevieja: 'Torrevella',
+  };
+  const COMARQUES_CASTELLA = {
+    'el-baix-segura': 'Vega Baja', 'els-serrans': 'Los Serranos', 'l-alt-palancia': 'Alto Palancia', 'la-foia-de-bunyol': 'Hoya de Buñol',
+    'el-raco-d-ademus': 'Rincón de Ademuz', 'la-vall-de-cofrents': 'Valle de Cofrentes', 'l-alt-millars': 'Alto Mijares', 'la-plana-baixa': 'Plana Baja',
+  };
+
   function preparaTerritori(t) {
     const C = t.comarques, P = t.provincies, M = t.municipis;
     const llocs = [];
@@ -880,7 +896,8 @@
     P.forEach((p, i) => llocs.push({ tipus: 'provincia', id: p[0], nom: p[1], nom_es: p[2], i, anells: p[3] }));
     for (const l of llocs) {
       l.n = norm(l.nom);
-      l.ne = norm(l.nom_es || '');
+      // nom en castellà o nom tradicional en valencià: no es mostren, però servixen per a buscar
+      l.ne = norm(l.nom_es || (l.tipus === 'municipi' && NOMS_TRADICIONALS[l.id]) || (l.tipus === 'comarca' && COMARQUES_CASTELLA[l.id]) || '');
       // sense l'article, per a trobar «Horta Nord» o «Alcúdia»
       l.sa = l.n.replace(/^(el|la|els|les|los|las|l')\s*/, '');
     }
@@ -920,7 +937,8 @@
     return t('lloc_provincia');
   }
 
-  function nomLloc(l) { return E.idioma === 'es' && l.nom_es ? l.nom_es : l.nom; }
+  // Municipis, comarques i províncies: denominació oficial, i la valenciana si és doble, en les dos llengües
+  function nomLloc(l) { return l.nom; }
 
   /* Enllaç directe a un lloc: ?zona=aspe, ?zona=la-marina-alta, ?zona=comarca-valencia, ?zona=provincia-alacant.
    * El prefix del tipus només cal quan un municipi (o una comarca) té el mateix identificador;

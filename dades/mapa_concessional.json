@@ -5,17 +5,17 @@
   {
    "prefix": "CV-0",
    "ca": "Castelló",
-   "es": "Castellón"
+   "es": "Castelló"
   },
   {
    "prefix": "CV-1",
    "ca": "València",
-   "es": "Valencia"
+   "es": "València"
   },
   {
    "prefix": "CV-2",
    "ca": "Alacant",
-   "es": "Alicante"
+   "es": "Alacant"
   },
   {
    "prefix": "CV-3",
@@ -85,7 +85,7 @@
   },
   {
    "codi": "CV-008",
-   "nom": "Alto Palancia – Sagunt – València",
+   "nom": "L'Alt Palància – Sagunt – València",
    "nom_es": "Alto Palancia – Sagunto – Valencia",
    "element": "bus:1980348601"
   },
@@ -101,7 +101,7 @@
   },
   {
    "codi": "CV-101",
-   "nom": "La Serranía – València",
+   "nom": "Els Serrans – València",
    "nom_es": "La Serranía – Valencia",
    "element": "bus:2545579951",
    "dates": {
@@ -153,7 +153,7 @@
   },
   {
    "codi": "CV-107",
-   "nom": "La Hoya de Buñol – València",
+   "nom": "La Foia de Bunyol – València",
    "nom_es": "La Hoya de Buñol – Valencia",
    "element": "atmv:CV107"
   },
@@ -305,7 +305,7 @@
   },
   {
    "codi": "CV-213",
-   "nom": "La Vega Baja – Alacant",
+   "nom": "El Baix Segura – Alacant",
    "nom_es": "La Vega Baja – Alicante",
    "element": "bus:projecte:CV-213"
   },

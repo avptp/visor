@@ -1,7 +1,7 @@
 {
  "https://cdn.avptp.org/documents/1keg6EtE.pdf": {
   "context": "Informació pública anunciada al DOGV del 13 de maig de 2025 (20 dies hàbils).",
-  "objecte": "El projecte planteja una única línia Castelló – València amb parada a Vila-real (i a l’UJI en dies lectius), amb 6 expedicions per sentit entre setmana i 4 el cap de setmana.",
+  "objecte": "El projecte planteja una única línia Castelló de la Plana – València amb parada a Vila-real (i a l’UJI en dies lectius), amb 6 expedicions per sentit entre setmana i 4 el cap de setmana.",
   "punts": [
    [
     "Redundància amb Rodalies",
@@ -17,7 +17,7 @@
    ],
    [
     "Sublínies coherents",
-    "La L1a i la L1b fan recorreguts i parades diferents a Castelló i a València per la mateixa ruta. Es demana homogeneïtzar-les."
+    "La L1a i la L1b fan recorreguts i parades diferents a Castelló de la Plana i a València per la mateixa ruta. Es demana homogeneïtzar-les."
    ],
    [
     "Parada de l’UJI",
@@ -82,11 +82,11 @@
     "Aplicació mòbil, pantalles interiors, canals per WhatsApp i Telegram, atenció en valencià, castellà i anglés, i publicació de dades en GTFS i temps real."
    ],
    [
-    "Nou corredor Oriola – Múrcia",
-    "Línia per la N-340 fins a l’estació d’autobusos de Múrcia, amb un mínim de 4 expedicions per sentit en feiners i servici en caps de setmana."
+    "Nou corredor Orihuela – Murcia",
+    "Línia per la N-340 fins a l’estació d’autobusos de Murcia, amb un mínim de 4 expedicions per sentit en feiners i servici en caps de setmana."
    ],
    [
-    "Línia 1 Oriola – Alacant",
+    "Línia 1 Orihuela – Alacant",
     "Parada a l’aeroport a totes les expedicions directes i recuperar les 8 expedicions diàries del projecte de 2018 (ara 7)."
    ],
    [
@@ -98,11 +98,11 @@
     "Recuperar 4 expedicions diàries per sentit a la línia 10 i eliminar l’horari diferent dels dimarts a la 16B (3 expedicions diàries per sentit)."
    ],
    [
-    "Festes de Moros i Cristians d’Oriola",
+    "Festes de Moros i Cristians d’Orihuela",
     "Reforçar les línies 4, 5, 7, 10, 11A i 13 durant la segona quinzena de juliol."
    ]
   ],
-  "conclusio": "L’AVPTP demana recuperar el servici retallat respecte al projecte de 2018, millorar la informació i obrir el nou corredor cap a Múrcia."
+  "conclusio": "L’AVPTP demana recuperar el servici retallat respecte al projecte de 2018, millorar la informació i obrir el nou corredor cap a Murcia."
  },
  "https://cdn.avptp.org/documents/B033HFuL.pdf": {
   "context": "Observacions al Pla Director de l’EMT València 2025-2030.",
@@ -215,7 +215,7 @@
    ],
    [
     "Línies 5 i 8",
-    "Entre la Romana i Elda l’itinerari no competix amb el cotxe: modificar-lo o crear una línia per Novelda des de l’Alguenya, i tres expedicions diàries a la 8 entre l’Alguenya i el Pinós."
+    "Entre la Romana i Elda l’itinerari no competix amb el cotxe: modificar-lo o crear una línia per Novelda des d’Algueña, i tres expedicions diàries a la 8 entre Algueña i el Pinós."
    ],
    [
     "Metro 1 i Metro 2 d’Elda-Petrer",
@@ -265,10 +265,10 @@
  },
  "https://cdn.avptp.org/documents/xoK9ozL7.pdf": {
   "context": "Informació pública de l’avantprojecte estatal anunciada al BOE del 16 de juny de 2026 (30 dies hàbils).",
-  "objecte": "Al·legacions generals i per ruta al corredor València – Alacant – Múrcia: denominació de la Vega Baixa, parades i rutes, tràfics interns, sistemes intel·ligents i expedicions.",
+  "objecte": "Al·legacions generals i per ruta al corredor València – Alacant – Múrcia: denominació del Baix Segura, parades i rutes, tràfics interns, sistemes intel·ligents i expedicions.",
   "punts": [
    [
-    "Denominació de la Vega Baixa",
+    "Denominació del Baix Segura",
     "Corregir la comarca, que és valenciana, i usar la doble denominació «la Vega Baja / el Baix Segura»."
    ],
    [
@@ -289,11 +289,11 @@
    ],
    [
     "Rutes 3, 4, 7 i 8",
-    "Un semidirecte València – Elx – Múrcia, la ruta 4 limitada a Múrcia – Elx – Alacant amb compensació a la Generalitat, i unir la 7 i la 8 en Cartagena – Torrevella – l’Altet – Alacant amb més expedicions."
+    "Un semidirecte València – Elx – Murcia, la ruta 4 limitada a Murcia – Elx – Alacant amb compensació a la Generalitat, i unir la 7 i la 8 en Cartagena – Torrevieja – l’Altet – Alacant amb més expedicions."
    ],
    [
     "Rutes 6, 9 i 14",
-    "Passar la ruta 6 (Sant Fulgenci – Múrcia) a la CV-213 amb dotació, suprimir la 9 per duplicada i quatre expedicions diàries a la Múrcia – Torrevella directa."
+    "Passar la ruta 6 (San Fulgencio – Murcia) a la CV-213 amb dotació, suprimir la 9 per duplicada i quatre expedicions diàries a la Murcia – Torrevieja directa."
    ]
   ],
   "conclusio": "Cal coordinar millor el corredor amb les concessions autonòmiques CV-213 i CV-214 i fer rutes més directes entre les ciutats grans."
@@ -303,8 +303,8 @@
   "objecte": "Al·legacions generals al corredor Terol – Castelló – Barcelona (rutes, tràfics interns i sistemes intel·ligents) i propostes per a les rutes 3, 5, 6, 7, 10, 11, 12 i 13.",
   "punts": [
    [
-    "Castelló – Saragossa per Morella",
-    "Recuperar la ruta per la N-232, prevista en projectes anteriors, i autoritzar el tràfic directe Castelló – Morella, compatible amb la línia 1 de la CV-001."
+    "Castelló de la Plana – Zaragoza per Morella",
+    "Recuperar la ruta per la N-232, prevista en projectes anteriors, i autoritzar el tràfic directe Castelló de la Plana – Morella, compatible amb la línia 1 de la CV-001."
    ],
    [
     "Parades i coordinació",
@@ -319,16 +319,16 @@
     "Requisits mínims de SAE, SVV i SIV, dades en GTFS, aplicació mòbil, canal de venda unificat, pantalles amb les pròximes parades i atenció per WhatsApp i Telegram."
    ],
    [
-    "Ruta 3 Conca – Barcelona",
+    "Ruta 3 Cuenca – Barcelona",
     "Suprimir Arroyo Cerezo, Los Santos i Mas de Jacinto, canviar Torreblanca per l’aeroport de Castelló, dotació a la Generalitat per a transport a demanda i dues expedicions diàries per sentit."
    ],
    [
     "Rutes 5, 6, 7 i 10",
-    "Menys parades a la Comunitat i al Camp de Tarragona per a guanyar temps cap a Saragossa i Lleida; tres expedicions diàries a la 5 i ampliar la 10 de 10 a 12 expedicions feineres, des de Peníscola i Benicarló."
+    "Menys parades a la Comunitat i al Camp de Tarragona per a guanyar temps cap a Zaragoza i Lleida; tres expedicions diàries a la 5 i ampliar la 10 de 10 a 12 expedicions feineres, des de Peníscola i Benicarló."
    ],
    [
     "Rutes 11, 12 i 13",
-    "Autoritzar les rutes de la CV-001 amb poca demanda, transferir línies a la Generalitat amb dotació, afegir Alcanar entre Ulldecona i Vinaròs i començar la 13 a Ademús."
+    "Autoritzar les rutes de la CV-001 amb poca demanda, transferir línies a la Generalitat amb dotació, afegir Alcanar entre Ulldecona i Vinaròs i començar la 13 a Ademuz."
    ]
   ],
   "conclusio": "Recuperar la connexió per Morella i fer rutes més ràpides, coordinades amb la concessió autonòmica CV-001."
@@ -463,7 +463,7 @@
    ],
    [
     "Tram III",
-    "Suport a l’alternativa III-1 i rebuig de les variants només per a mercaderies que eviten Terol."
+    "Suport a l’alternativa III-1 i rebuig de les variants només per a mercaderies que eviten Teruel."
    ]
   ],
   "conclusio": "L’AVPTP demana revisar la ponderació i triar les alternatives I-2, II-2 i III-1, més favorables als viatgers."

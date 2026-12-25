@@ -27,6 +27,7 @@ dades/documentacio.csv           documentació i aparicions als mitjans de cada 
 scripts/                         preparació de les dades (no es publica)
   actualitza_dades.py            genera dades/ a partir dels GTFS del NAP
   completa_dades.py              afig les capes i correccions que no venen del NAP
+  llibre_estil.py                aplica la norma dels noms de municipi a les dades
   xarxa_urbana.py                prepara una xarxa d'autobús urbà a partir del seu GTFS
   genera_autonom.py              crea visor-avptp-autonom.html per a revisar-lo en local
   fes_autonom.py                 àlies de genera_autonom.py
@@ -125,7 +126,7 @@ Les capes s'organitzen en grups (`grups` de `config.json`) i, dins de cada grup,
 
 | Grup | Servicis |
 |---|---|
-| Ferrocarril | Metrovalència, Rodalies València, Rodalies Alacant-Murcia, TRAM d'Alacant, Regionals, MD i AVANT |
+| Ferrocarril | Metrovalència, Rodalies València, Rodalies Alacant-Múrcia, TRAM d'Alacant, Regionals, MD i AVANT |
 | Autobús | TRAM de Castelló, BRT, Línies urbanes, Metrobús (ATMV), Línies interurbanes, Línies estatals |
 | Nodes de transport | Estacions d'autobusos, Estacions principals d'Adif |
 
@@ -146,7 +147,7 @@ Les estacions no són una capa: només apareixen en seleccionar una línia.
 | `logo` | Imatge de `img/logos/` (es mostra a 34 × 26 px). Sense logo, es mostra una mostra del color. |
 | `logoFitxa`, `textLogoFitxa` | Logotip gran (i text alternatiu) al principi del cos de la fitxa. Ara no l'usa cap servici. |
 | `color`, `gruix` | Color i gruix per defecte de les línies |
-| `origen` | Agafa les línies d'un altre servici de les dades, o només les que comencen per un `prefix`. Servix per a **dividir** un fitxer (Rodalies València i Rodalies Alacant-Murcia agafen `rodalies.geojson` per prefix) o **ajuntar-ne** diversos (Regionals, MD i AVANT; els tres corredors estatals amb un color cadascun). Amb `etiqueta`, la llista es dividix en subapartats. |
+| `origen` | Agafa les línies d'un altre servici de les dades, o només les que comencen per un `prefix`. Servix per a **dividir** un fitxer (Rodalies València i Rodalies Alacant-Múrcia agafen `rodalies.geojson` per prefix) o **ajuntar-ne** diversos (Regionals, MD i AVANT; els tres corredors estatals amb un color cadascun). Amb `etiqueta`, la llista es dividix en subapartats. |
 | `recompte` | Text del recompte a la dreta de la llegenda: `corredors_n`, `xarxes_n`… (per defecte, línies o concessions) |
 | `textTipus`, `textLinies` | Textos propis de la fitxa: el tipus d'element («Corredor estatal», «Xarxa urbana») i el títol de la llista («Rutes del corredor») |
 | `codiLlegenda` | `false` perquè la llegenda no mostre el codi entre claudàtors (xarxes urbanes) |
@@ -162,7 +163,7 @@ Cada element pot portar el camp `estat`: `servei` (per defecte) o `projecte`. El
 
 ### Recorregut sencer i ramals
 
-- `complet`: recorregut sencer d'un element retallat al límit de la Comunitat. En seleccionar-lo, la part de fora es mostra difuminada (corredors estatals i les línies de tren que ixen de la Comunitat: C1 de Rodalies Alacant-Murcia fins a Múrcia, Regional València – Vinaròs/Tortosa, Mitja distància a Albacete i a Terol – Saragossa). Les parades de fora de la Comunitat porten `fora_cv: true`: surten en gris al recorregut i més suaus al mapa, i també es poden triar per a centrar-s'hi.
+- `complet`: recorregut sencer d'un element retallat al límit de la Comunitat. En seleccionar-lo, la part de fora es mostra difuminada (corredors estatals i les línies de tren que ixen de la Comunitat: C1 de Rodalies Alacant-Múrcia fins a Múrcia, Regional València – Vinaròs/Tortosa, Mitja distància a Albacete i a Terol – Saragossa). Les parades de fora de la Comunitat porten `fora_cv: true`: surten en gris al recorregut i més suaus al mapa, i també es poden triar per a centrar-s'hi.
 - `ramals`: llista de ramals d'una línia (`[{nom, parades}]`), que es mostren davall del recorregut. La L4 de Metrovalència té els de Lloma Llarga – Terramelar i Fira València.
 
 ### Etiquetes de codi
@@ -217,7 +218,7 @@ No necessita cap llibreria. `actualitza_dades.py` torna a generar els fitxers de
 - posa el codi de contracte a les concessions de la Generalitat (`codis_concessions.json`);
 - afig a `bus_interurba.geojson` les concessions en projecte (`bus_projectes.geojson`);
 - corregix línies de Renfe que el GTFS o la xarxa de l'ICV no porten bé (`correccions_ferrocarril.json`):
-  - la C1 de Rodalies Alacant-Murcia es queda entre Alacant Terminal i Múrcia, sense Sant Vicent Centre, que és només de la C3;
+  - la C1 de Rodalies Alacant-Múrcia es queda entre Alacant Terminal i Múrcia, sense Sant Vicent Centre, que és només de la C3;
   - entre Xàtiva i La Encina, la C2, el Regional d'Alacant i el MD d'Albacete van pel traçat antic recuperat, no per la variant de via doble que s'està transformant en LAV;
   - la C2 recupera les parades de Montesa, Vallada i Moixent, que no són al GTFS perquè ara el servici es fa per carretera per obres;
 - afig els AVANT de Renfe (`avant.geojson`) a `dades/avant.geojson` i les seues parades a `estacions.geojson`;
@@ -257,7 +258,7 @@ La carpeta és el GTFS descomprimit. Per a afegir una altra ciutat: el mateix or
 | Línies urbanes | GTFS de cada operador | EMT València i autobús urbà d'Alacant (Vectalia), una entrada per xarxa |
 | Metrobús (ATMV) | Dades públiques del visor de Metrobús (Met Go) | les sis concessions de l'àrea metropolitana de València (CV-102, CV-103, CV-106, CV-107, CV-108 i CV-109), amb totes les línies de cada una |
 | Línies interurbanes | GTFS 1526 + `codis_concessions.json` | una entrada per concessió, amb el codi de contracte de la Conselleria («Datos_concesiones_2025») |
-| Línies interurbanes en projecte | Projectes de servici públic de la Conselleria | CV-207 Alacant Metropolità, CV-210 Vinalopó Alt i Mitjà, CV-213 Vega Baixa – Alacant i CV-303 Castelló – Vila-real – València, **en projecte**. Les línies i les parades són les de l'annex de parades de cada projecte. Els projectes no porten coordenades: les parades es van geocodificar amb OpenStreetMap (adreça i municipi) i el traçat va per carretera de parada a parada, de manera que és aproximat, sobretot dins de les ciutats. Cada carrer es dibuixa una sola vegada. |
+| Línies interurbanes en projecte | Projectes de servici públic de la Conselleria | CV-207 Alacant Metropolità, CV-210 Vinalopó Alt i Mitjà, CV-213 El Baix Segura – Alacant i CV-303 Castelló – Vila-real – València, **en projecte**. Les línies i les parades són les de l'annex de parades de cada projecte. Els projectes no porten coordenades: les parades es van geocodificar amb OpenStreetMap (adreça i municipi) i el traçat va per carretera de parada a parada, de manera que és aproximat, sobretot dins de les ciutats. Cada carrer es dibuixa una sola vegada. |
 | Línies estatals | Nou mapa concessional del Ministeri | una entrada per corredor (València – Alacant – Múrcia; Terol – Castelló – Barcelona; Sevilla – Màlaga – Barcelona; Santander – Saragossa – Múrcia; Madrid – Albacete – Alacant; Madrid – València) amb les rutes que tenen alguna parada a la Comunitat. El de Madrid – València està licitat i els altres cinc, **en projecte**: es dibuixen segons els projectes definitius de novembre de 2026, posteriors a la informació pública i pendents d'aprovació pel Consell de Ministres. Les parades i el seu ordre són els de l'annex II (itinerari); el traçat va per carretera de parada a parada i s'ha comprovat amb les distàncies parcials de l'annex. |
 | Nodes | GTFS 1526 i Renfe | estacions d'autobusos i estacions principals d'Adif definides a `serveis.json` |
 
@@ -328,10 +329,20 @@ Els mapes **vectorials** (`"tipus": "vectorial"`, amb un `estil` de MapLibre) es
 
 A `etiquetesMapa` de `config.json`:
 
-- `idioma`: els noms es prenen del camp `name:ca` d'OpenStreetMap («Alacant», «Castelló de la Plana», «Oriola») i, si una població no en té, del nom oficial.
+- Les ciutats i pobles porten la denominació oficial (camp `name` d'OpenStreetMap: «Orihuela», «Murcia») i, si és doble («Alacant / Alicante»), només la valenciana.
+- `idioma`: la resta de noms (països, mars, comarques…) es prenen del camp `name:ca` i, si no n'hi ha, del nom oficial.
 - `substitucions`: per a canviar un nom concret, per exemple `{ "País Valencià": "Comunitat Valenciana" }`.
 
 Si algun nom ix malament, la correcció de fons és editar-lo a OpenStreetMap: OpenFreeMap actualitza les dades cada setmana.
+
+### Llibre d'estil dels noms de lloc
+
+- **Municipis:** denominació oficial (Orihuela, Torrevieja, Segorbe, Murcia, Zaragoza). Si l'oficial és doble, valencià i castellà, només la valenciana (Alacant, Elx, Sagunt). Val per a les dos llengües del visor, també en les rutes de les línies («09 Murcia – Torrevieja»).
+- **Comarques i províncies:** sempre en valencià, també en la versió en castellà (el Baix Segura, la Foia de Bunyol, Alacant, Castelló).
+- **Corredors, concessions i servicis de tren:** es traduïxen («Corredor València – Alacant – Múrcia», «Rodalies Alacant-Múrcia», «València – Sagunt – Terol – Saragossa»), en cada llengua.
+- **Noms propis** que porten el d'un municipi (Universidad de Alicante, Aeropuerto de Castellón, noms de carrers): es deixen com són.
+
+`scripts/llibre_estil.py` ho aplica a `dades/` al final de `completa_dades.py`; per a afegir un nom, cal posar-lo a la llista `MUNICIPIS`. Els textos escrits a mà (`resums.json`, `novetats.json`, `documentacio.csv`) s'han d'escriure ja amb esta norma. El cercador de municipis també troba els noms en castellà i els tradicionals en valencià («Oriola», «Elche»), encara que no es mostren.
 
 ### Delimitació de la Comunitat
 
