@@ -34,6 +34,7 @@ MUNICIPIS = [
     (r"Monforte(?! del Cid)", "Monforte del Cid"), (r"Guardamar(?! de)", "Guardamar del Segura"),
     (r"Puebla de san Miguel", "Puebla de San Miguel"), (r"(?<=– )Algimia(?= –)", "Algimia de Almonacid"),
     # Oficials en valencià, o dobles
+    (r"Moncada", "Montcada"), (r"Alfarp", "Alfarb"),
     (r"Alicante", "Alacant"), (r"Elche", "Elx"), (r"Valencia|Valéncia", "València"),
     (r"Castellón de la Plana", "Castelló de la Plana"), (r"Castelló(?:n)?(?! de (?:la Plana|Rugat))", "Castelló de la Plana"),
     (r"Muro (?:de Alco[iy]|(?=[–(]))", "Muro d’Alcoi "), (r"Alcoy", "Alcoi"), (r"Alboraya", "Alboraia"),
@@ -78,6 +79,7 @@ def ruta(text):
 
 # Estacions i nodes: id → nom (o nom i nom en castellà)
 ESTACIONS = {
+    'mv:35': 'Montcada - Alfara',
     'adif:65308': 'Alcalà de Xivert', 'adif:60911': 'Alacant Terminal', 'adif:65311': 'Benicarló-Peníscola',
     'adif:65207': 'Borriana-Les Alqueries', 'adif:65204': 'Xilxes', 'adif:62101': 'Crevillent',
     'adif:62102': 'Elx Carrús', 'adif:62103': 'Elx Parc', 'adif:69001': 'El Genovés', 'adif:64007': "L'Ènova-Manuel",
